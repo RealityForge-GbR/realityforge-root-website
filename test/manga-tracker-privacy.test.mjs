@@ -45,15 +45,41 @@ test('contains the overview, all 17 sections in order, subheadings and six compl
   assert.ok(text(main).endsWith('Die aktuelle Fassung finden Sie unter https://realityforge.eu/privacy-policy/manga-tracker/'));
 });
 
-test('matches the complete approved Manga_Tracker_Datenschutzerklaerung_2026-12-17.txt', () => {
-  // The golden digest is computed from the TXT, not from the rendered page.
+// Keep the signed-off 17 December text as the independent baseline.
+// Only the following literal replacements in section 9 were approved for public feedback.
+const feedbackChanges = [
+  [
+    'Derzeit ist der Versand über das Feedback-Formular auf einen freigeschalteten Testbetrieb beschränkt. Die öffentliche Annahme ist ausgeschaltet.',
+    'In App-Versionen mit öffentlichem Feedback-Formular können Sie uns freiwillig und ohne persönliche Testfreigabe eine Meldung senden.',
+  ],
+  [
+    'Die gesonderte Freigabe für Feedback gilt bis zu 14 Tage',
+    'Die gesonderte Freigabe für Feedback im geschützten Testbetrieb gilt bis zu 14 Tage',
+  ],
+  [
+    'Im derzeitigen Testbetrieb erfolgt keine Auswertung der Meldungen durch KI.',
+    'Unser Team prüft die Meldungen manuell. Wir setzen dafür weder im regulären Betrieb noch im Testbetrieb KI ein.',
+  ],
+];
+
+test('matches the complete approved privacy text with only the three section 9 changes', () => {
   const visible = text(main);
-  assert.equal(sha256(visible), 'd40b019bc2f06bb274037bde7698047d56886608bacae1b062e932e7e75e416c');
+  let previous = visible;
+  for (const [before, after] of feedbackChanges) {
+    assert.equal(section(9).split(after).length, 2);
+    assert.equal(visible.split(after).length, 2);
+    assert.ok(!visible.includes(before));
+    previous = previous.replace(after, before);
+  }
+  assert.equal(sha256(previous), 'd40b019bc2f06bb274037bde7698047d56886608bacae1b062e932e7e75e416c');
+  assert.equal(sha256(visible), 'fcdafda88f49934779fddedae3d648adbac766b7d9af5fafebd4eb30fa789ce2');
   if (process.env.MANGA_PRIVACY_TXT) {
     const source = readFileSync(process.env.MANGA_PRIVACY_TXT);
     assert.equal(sha256(source), '6ff18f6aa287e819df1ecbc6f38d16fb8d1d8306d1265428f0cdc281e7f8dded');
     const original = new TextDecoder('utf-8', { fatal: true }).decode(source);
-    assert.equal(visible, original.replace(/^- /gm, '').replace(/\s+/g, ' ').trim());
+    const approved = original.replace(/^- /gm, '').replace(/\s+/g, ' ').trim();
+    assert.equal(previous, approved);
+    assert.equal(visible, feedbackChanges.reduce((value, [from, to]) => value.replace(from, to), approved));
   }
 });
 
@@ -129,7 +155,7 @@ test('retains push activation, Android permissions, token handling and feedback 
     'nicht zwangsläufig gelöscht', '270 Tage Inaktivität', 'innerhalb von 180 Tagen']) {
     assert.ok(push.includes(expected), expected);
   }
-  assert.match(section(9), /freigeschalteten Testbetrieb.*90 Tage nach Eingang.*30 Tage nach dem Statuswechsel/);
+  assert.match(section(9), /ohne persönliche Testfreigabe.*geschützten Testbetrieb gilt bis zu 14 Tage.*90 Tage nach Eingang.*30 Tage nach dem Statuswechsel/);
 });
 
 test('retains the source review/update, share-domain and external affiliate descriptions', () => {
