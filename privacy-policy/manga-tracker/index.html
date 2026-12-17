@@ -10,291 +10,373 @@
   <link rel="canonical" href="https://realityforge.eu/privacy-policy/manga-tracker/">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    .privacy-page .legal-intro h1, .legal-document { overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      .privacy-page .legal-intro h1 { font-size: clamp(1.7rem, 8.5vw, 3.2rem); line-height: 1.1; }
+    }
+    .objection {
+      margin-block: 4rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      border-inline-start: 4px solid var(--accent);
+      background: var(--accent-wash);
+      color: var(--text);
+    }
+    .objection p:last-child { margin-bottom: 0; }
+  </style>
 </head>
 <body class="legal-page privacy-page">
   <a class="skip-link" href="#legal-content">Zum Inhalt springen</a>
   <header class="site-header legal-header">
-    <div class="brand" aria-label="RealityForge"><span class="brand-mark" aria-hidden="true">RF</span><span class="brand-name">RealityForge</span></div>
+    <div class="brand" role="img" aria-label="RealityForge"><span class="brand-mark" aria-hidden="true">RF</span><span class="brand-name">RealityForge</span></div>
   </header>
   <main id="legal-content" class="legal-shell">
-    <div class="legal-intro"><h1>DATENSCHUTZERKLÄRUNG FÜR DIE ANDROID-APP „MANGA TRACKER“</h1></div>
+    <div class="legal-intro"><h1>Datenschutzerklärung für die Android-App „Manga Tracker“</h1></div>
     <article class="legal-document">
-      <p>Fassung für Version 1.0.4 (versionCode 6)</p>
+      <p class="legal-updated">Stand vom 17. Dezember 2026</p>
 
-      <p class="legal-updated">Stand: 27. Oktober 2026</p>
+      <h2>Das Wichtigste auf einen Blick</h2>
 
-      <p>Diese Fassung beschreibt die für Android-Version 1.0.4 vorgesehenen und im zugehörigen App-Code enthaltenen Datenverarbeitungen. Sie gilt ab Bereitstellung dieser App-Version. Frühere installierte Versionen können in Einzelheiten anders funktionieren, insbesondere hinsichtlich Push-Benachrichtigungen und Nutzungsanalyse. Die jeweils aktuelle Erklärung ist unter <a href="https://realityforge.eu/privacy-policy/manga-tracker/">https://realityforge.eu/privacy-policy/manga-tracker/</a> abrufbar.</p>
+      <p>Für Manga Tracker brauchen Sie kein Benutzerkonto. Ihre Bibliothek, Lesedaten, Notizen und Budgets verwalten Sie auf Ihrem Gerät. Für Suche, Datenabgleich und Cover übermittelt die App unter anderem Suchbegriffe und einzelne oder gebündelte ISBNs. Zusammen mit Ihrer IP-Adresse können diese Angaben Rückschlüsse auf Ihre Leseinteressen zulassen.</p>
 
-      <h2>1. VERANTWORTLICHER UND GELTUNGSBEREICH</h2>
+      <p>Nutzungsanalyse und Push-Benachrichtigungen sind anfangs ausgeschaltet. Sie können beides in der App unabhängig voneinander aktivieren und wieder ausschalten. Die wesentlichen Funktionen stehen Ihnen auch ohne diese Einwilligungen zur Verfügung.</p>
 
-      <p>Verantwortlich für die nachfolgend beschriebenen Verarbeitungen ist:</p>
+      <p>Bei bestimmten englischen Ausgaben verbindet sich Ihr Gerät schon zur Anzeige des Covers mit Amazon. Öffnen Sie einen Kauf-Link, kann RealityForge eine Provision erhalten. Mehr dazu steht in den Abschnitten 5 und 10.</p>
 
-      <p>RealityForge GbR<br>Biberacher Weg 3<br>12247 Berlin<br>Deutschland<br>E-Mail: <a href="mailto:realityforgeeu@gmail.com">realityforgeeu@gmail.com</a><br>Website: <a href="https://realityforge.eu/">https://realityforge.eu/</a></p>
+      <p>Wie Sie Daten löschen lassen, eine Einwilligung widerrufen oder der Verarbeitung widersprechen, lesen Sie in den Abschnitten 14 und 15.</p>
 
-      <p>Diese Erklärung betrifft die Android-App „Manga Tracker“, die von RealityForge betriebenen dazugehörigen Dienste einschließlich der Manga-Tracker-API sowie die Bereitstellung dieser Datenschutzerklärung. Bei der Nutzung eigenständiger Dienste Dritter, etwa Google Play, Amazon, Thalia, Awin oder eines selbst gewählten Backup-Speicheranbieters, sind zusätzlich deren Datenschutzinformationen maßgeblich.</p>
+      <h2>1. Wer ist verantwortlich?</h2>
 
-      <h2>2. GRUNDPRINZIPIEN DER APP</h2>
+      <p>RealityForge GbR<br>Biberacher Weg 3<br>12247 Berlin<br>Deutschland</p>
 
-      <p>Manga Tracker dient der Suche nach Manga, der Anzeige deutscher Neuerscheinungen, Reihen, Genres und Produktdetails sowie der Verwaltung von Bibliothek, Favoriten, Einkaufsliste, Kaufplanung, Monatsbudgets, Notizen und persönlichen Hinweisen. Hinzu kommen Funktionen wie Barcode-Scan, eigene Coverbilder, Datensicherung, Teilen, Achievements und gegebenenfalls externe Kaufaktionen.</p>
+      <p>Kontakt für Datenschutz, Auskunft und Löschung<br><a href="mailto:realityforgeeu@gmail.com">realityforgeeu@gmail.com</a><br><a href="https://realityforge.eu/">https://realityforge.eu/</a></p>
 
-      <p>Für die Nutzung ist kein persönliches RealityForge-Benutzerkonto erforderlich. Ein vollständiger persönlicher Manga-Bestand wird nicht in einem RealityForge-Cloudkonto gespeichert und nicht fortlaufend mit dem Backend synchronisiert. Persönliche Listen und Entscheidungen werden grundsätzlich auf dem Gerät verarbeitet. Für Online-Suche, Produktabrufe und andere angeforderte Funktionen werden einzelne Such- und Produktparameter an die API übermittelt. Daraus können im Einzelfall Rückschlüsse auf Manga-Interessen entstehen.</p>
+      <p>Diese Erklärung gilt für Manga Tracker für Android (eu.realityforge.mangatracker), die zugehörigen Dienste von RealityForge und den Abruf dieser Erklärung. Je nach installierter Version und Freischaltung stehen Ihnen unterschiedliche Funktionen zur Verfügung. Abschnitt 9 erläutert auch den gesonderten Testbetrieb für Feedback.</p>
 
-      <p>Die App ist kostenlos, enthält keine In-App-Käufe und verwendet keine Banner- oder Interstitial-Werbe-SDKs. Externe Affiliate-Links, insbesondere zu Amazon und Thalia über Awin, können RealityForge eine Provision einbringen. Eine Nutzung der grundlegenden Manga-Funktionen ist ohne Einwilligung in die optionale Nutzungsanalyse und ohne Aktivierung von Push möglich.</p>
+      <h2>2. Ihre Sammlung, Lesestatistik und Empfehlungen</h2>
 
-      <h2>3. LOKALE SPEICHERUNG PERSÖNLICHER APP-DATEN</h2>
+      <p>Im geschützten App-Bereich Ihres Geräts speichert Manga Tracker je nach Nutzung unter anderem folgende Daten.</p>
 
-      <p>Je nach Nutzung speichert die App in ihrem privaten Gerätespeicher unter anderem:</p>
-
-      <ul>
-        <li>Bibliotheks- und Inventareinträge, ISBNs, Titel, Reihen- und Bandzuordnungen, Editionen und Stückzahlen;</li>
-        <li>Favoriten, Einkaufsliste, geplante Kaufmonate, Monatsbudgets und damit verbundene Einstellungen;</li>
-        <li>selbst eingegebene Manga- und Buchdaten, Notizen und eigene Coverbilder;</li>
-        <li>lokale Hinweise zu neuen, fehlenden oder vorhandenen Bänden, deren Lese- und Bearbeitungszustand sowie Benachrichtigungsverlauf;</li>
-        <li>Achievement-Fortschritte und lokale Nutzungs- beziehungsweise Aktionszustände, soweit sie für eine App-Funktion gebraucht werden;</li>
-        <li>Einwilligungsentscheidungen, Push-Kategorien, lokale Abgleichstände, technische Caches und Backup-/Importstatus.</li>
+      <ul role="list">
+        <li>Ihre Bibliothek mit ISBNs, Titeln, Reihen, Bänden, Ausgaben, Stückzahlen, eigenen Einträgen, Notizen und Coverbildern,</li>
+        <li>Favoriten, Einkaufsliste, Kaufmarkierungen, geplante Kaufmonate, Preise und Monatsbudgets,</li>
+        <li>Lesestand, Lesetage, abgeschlossene oder geliehene Bände und die daraus berechneten Statistiken,</li>
+        <li>Bewertungen und ausgeblendete Vorschläge, persönliche Hinweise, Lesestatus von Mitteilungen und erreichte Erfolge,</li>
+        <li>Sprache, Sortierung, Filter, Einwilligungsentscheidungen und technische Angaben für Abgleich, Zwischenspeicher und Sicherungen.</li>
       </ul>
 
-      <p>Diese Informationen dienen der vom Nutzer ausgewählten Funktion. Sie werden nicht als vollständige persönliche Bibliothek an Firebase oder das RealityForge-Backend übertragen. Einzelne ISBNs oder andere Produktkennungen können bei einer ausdrücklich angeforderten Online-Funktion an die API gesendet werden; Näheres steht in Abschnitt 5.</p>
+      <p>Manga Tracker berechnet die Lesestatistik auf Ihrem Gerät. Die Funktion „Für dich“ berücksichtigt dort beispielsweise Ihren Bestand, Genres, Angaben zu Mangaka und Ihre Bewertungen. „Ja, mehr davon“ erhöht das Gewicht ähnlicher Vorschläge. Sie können auch Reihen oder einzelne Bände ausblenden. Diese Bewertungen bleiben auf dem Gerät. Sie sind vom Feedback-Formular in Abschnitt 9 getrennt.</p>
 
-      <p>Soweit RealityForge für solche lokalen Vorgänge datenschutzrechtlich verantwortlich ist, dient die Verarbeitung der Bereitstellung der angeforderten App-Funktionen (Art. 6 Abs. 1 Buchst. b DSGVO). Das für diese Funktionen unbedingt erforderliche Speichern und Auslesen von Geräteinformationen ist nach § 25 Abs. 2 Nr. 2 TDDDG ohne gesonderte Einwilligung zulässig. Für optionale Analyse- und Push-Funktionen gelten die eigenen Regeln in den Abschnitten 8 und 9.</p>
+      <p>Die App wertet so persönliche Vorlieben automatisiert aus (Profiling). Das Ergebnis beeinflusst die Auswahl und Reihenfolge Ihrer Vorschläge. Für passende Vorschläge und fehlende Bände kann die App beispielsweise Genre- und Reihenabfragen an unseren Dienst richten. Wir führen kein zentrales Sammlungskonto. Eine optionale Messung der Bedienung dieser Funktionen ist in Abschnitt 7 beschrieben.</p>
 
-      <p>Die reguläre Android-Cloud-Sicherung privater App-Daten ist in Manga Tracker deaktiviert. Beim Löschen der App-Daten oder bei Deinstallation können lokal gespeicherte Inhalte verloren gehen. Selbst exportierte Dateien sind hiervon nicht automatisch betroffen.</p>
+      <p>Die Verarbeitung für die von Ihnen genutzten Verwaltungs- und Lesefunktionen beruht auf Art. 6 Abs. 1 Buchst. b DSGVO. Für die lokale Gewichtung und Anpassung der Vorschläge stützen wir uns auf Art. 6 Abs. 1 Buchst. f DSGVO. Unser Interesse ist, passende Entdeckungen zu ermöglichen und wiederholte oder unerwünschte Vorschläge zu vermeiden. Zum Widerspruch siehe Abschnitt 15.</p>
 
-      <h2>4. MANUELLE DATENSICHERUNG, IMPORT UND EXPORT</h2>
+      <p>Einträge bleiben im Regelfall erhalten, bis Sie sie ändern oder löschen. Technische Zwischenspeicher werden bei Aktualisierung, Ablauf oder Platzbedarf ersetzt. Sie können sämtliche privaten App-Daten über die Android-Einstellungen löschen. Auch bei einer Deinstallation gehen diese Daten regelmäßig verloren. Bereits erstellte Sicherungen können frühere Einträge enthalten.</p>
 
-      <p>Die App ermöglicht die manuelle Sicherung und Wiederherstellung persönlicher Daten, unter anderem über Dateien mit der Endung .mtbackup. Solche Backups können die Bibliothek, Listen, Einstellungen, Notizen und eigene Cover enthalten. Das Dateiformat ist ZIP-basiert; die Datei wird von der App gegenwärtig nicht durch ein eigenes Passwort verschlüsselt. Sie kann daher vertrauliche Informationen enthalten. Bitte schützen Sie die Datei entsprechend.</p>
+      <h2>3. Sicherungen, Wiederherstellung und Dateiübertragung</h2>
 
-      <p>Der Speicherort wird vom Nutzer über die Android-Dateiauswahl festgelegt. Die Sicherung wird nicht automatisch an RealityForge übertragen. Wird ein Cloud-Speicherdienst ausgewählt, verarbeitet dieser die Datei nach seinen eigenen Bedingungen. Ein Import oder eine Wiederherstellung wird innerhalb der App verarbeitet. Für Bibliotheksdaten stehen außerdem CSV-Import und -Export zur Verfügung; auch solche Dateien können persönliche Informationen enthalten.</p>
+      <p>In Versionen mit lokalen Sicherungen ist die Automatik anfangs auf „Wöchentlich“ eingestellt. Beim Öffnen prüft die App, ob eine Sicherung fällig ist. Auch nach Updates, vor dem Ersetzen von Daten oder auf Ihren Wunsch können Sicherungen entstehen.</p>
 
-      <p>Rechtsgrundlage ist, soweit die DSGVO anwendbar ist, Art. 6 Abs. 1 Buchst. b DSGVO für die bewusst angeforderte Export- oder Importfunktion. Eine außerhalb der App gespeicherte Datei müssen Nutzer selbst verwalten und gegebenenfalls löschen.</p>
+      <p>Unter „Datensicherung“ können Sie die Automatik ausschalten, die Häufigkeit ändern und die Sicherungen einsehen. Die App behält bis zu sechs lokale Sicherungen und ersetzt ältere Stände. Das Ausschalten der Automatik entfernt bestehende Kopien nicht.</p>
 
-      <h2>5. ONLINE-FUNKTIONEN UND ÜBERTRAGUNG AN DIE MANGA-TRACKER-API</h2>
+      <p>Die reguläre Android-Cloud-Sicherung der privaten App-Daten ist in der App deaktiviert. Lokale App-Sicherungen liegen im privaten App-Bereich. Wenn Sie die App-Daten löschen oder die App deinstallieren, werden auch diese Sicherungen entfernt.</p>
 
-      <p>Die App verwendet insbesondere die von RealityForge betriebene API unter:<br><a href="https://api.manga.realityforge.eu/">https://api.manga.realityforge.eu/</a></p>
+      <p>Für die Übertragung auf ein anderes Gerät können Sie eine Datei mit der Endung .mtbackup exportieren. Das ZIP-basierte Archiv kann unter anderem Ihre Sammlung, Notizen, eigenen Cover, Lesedaten, Listen und Einstellungen enthalten. Gerätegebundene Empfehlungsbewertungen, Feedback-Entwürfe, Analyse-Einwilligungen und Push-Registrierungstoken werden dabei nicht mitgenommen. Für Bibliotheksdaten gibt es außerdem einen CSV-Import und -Export.</p>
 
-      <p>Bei einer Verbindung können technische Daten wie IP-Adresse, Zeitpunkt, angeforderte Ressource sowie Netzwerk- und Sicherheitsinformationen verarbeitet werden. Je nach tatsächlich aufgerufener Funktion können zusätzlich folgende Angaben übermittelt werden:</p>
+      <p>Die App verschlüsselt die von Ihnen exportierten Dateien nicht mit einem eigenen Passwort. Wer Zugriff auf eine solche Datei hat, kann ihren Inhalt lesen. Bitte wählen Sie einen geschützten Speicherort. Bei Auswahl eines Cloud-Dienstes erhält dieser die Datei. Sie entscheiden über Speicherort und Weitergabe. Exportierte Kopien bleiben auch nach dem Löschen der App bestehen, bis Sie sie am jeweiligen Speicherort löschen.</p>
 
-      <ul>
-        <li>angefragte Monate, Zeiträume oder Seiten von Neuerscheinungen;</li>
-        <li>eingegebene Suchbegriffe für Manga, Reihen und den Katalog sowie Suchfilter und Sortierungen;</li>
-        <li>Genre- und Verlagsfilter, technische Reihen- oder Produktkennungen;</li>
-        <li>ISBNs, beispielsweise für Produktdetails, Barcode-Scan, Coverbilder, Manga-Links oder ergänzende Bestandsabgleiche;</li>
-        <li>einzelne oder gebündelte ISBNs, soweit sie für eine angeforderte Katalog- oder Bestandsfunktion benötigt werden;</li>
-        <li>eine ISBN zur Prüfung eines passenden Thalia-Angebots;</li>
-        <li>technische Abrufparameter öffentlicher Katalog-, Cover-, Mitteilungs- oder Benachrichtigungsfeeds, etwa Revisionsnummern oder Zeiträume.</li>
+      <p>Rechtsgrundlage für den angeforderten Import, Export und die Wiederherstellung ist Art. 6 Abs. 1 Buchst. b DSGVO. Die lokalen Schutzkopien dienen unserem berechtigten Interesse, den Verlust Ihrer gespeicherten Daten zu vermeiden (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+
+      <h2>4. Katalog, Suche und Abgleich über das Internet</h2>
+
+      <p>Unsere App ruft Daten insbesondere über <a href="https://api.manga.realityforge.eu/">https://api.manga.realityforge.eu/</a> ab. Bei einer Verbindung verarbeiten wir Ihre IP-Adresse, den Zeitpunkt, die angeforderte Adresse, technische Angaben zur Anfrage und die Serverantwort. Abhängig von der Funktion können folgende Daten hinzukommen.</p>
+
+      <ul role="list">
+        <li>Bei der Suche erhalten wir Suchtexte, zum Beispiel Titel oder Reihennamen, sowie Such-, Sprach-, Genre- und Verlagsfilter, Sortierung und Seitenangaben.</li>
+        <li>Für Neuerscheinungen, Ankündigungen und Änderungen werden etwa Zeitraum, Sprache, Seitenposition oder der zuletzt geladene Datenstand abgefragt.</li>
+        <li>Für Produktseiten, fehlende Bände, Reihenimporte, Genrezuordnungen, Cover und Händlerangebote werden ISBNs, Produkt- oder Reihenkennungen einzeln oder gebündelt übermittelt.</li>
+        <li>Beim Aktualisieren gespeicherter Einträge und nach Katalogsignalen können Anfragen auch ohne erneutes Antippen erfolgen. Über mehrere Anfragen hinweg können so auch größere Teile der gespeicherten Titelauswahl erkennbar werden.</li>
       </ul>
 
-      <p>Eine Suchanfrage oder eine übermittelte ISBN kann, zusammen mit technischen Verbindungsdaten, Rückschlüsse auf Interessen zulassen. Das Backend erhält bei diesen Funktionen jedoch nicht automatisch den gesamten Bibliotheksbestand, sämtliche Favoriten, private Notizen, Stückzahlen oder das Monatsbudget als Benutzerprofil. Die Zuordnung öffentlicher Katalogereignisse zu eigenen Reihen und persönlichen Listen erfolgt grundsätzlich lokal.</p>
+      <p>Aus diesen Anfragen entsteht bei uns keine fortlaufend synchronisierte Kopie Ihrer persönlichen Bibliothek. Notizen, individuelle Budgetbeträge und Ihr konkreter Leseverlauf werden für diese Katalogabfragen nicht benötigt. Bitte verwenden Sie in der Suche keine vertraulichen Angaben.</p>
 
-      <p>Rechtsgrundlage für angeforderte Online-Funktionen ist Art. 6 Abs. 1 Buchst. b DSGVO. Für technische Absicherung und Missbrauchsabwehr stützen wir uns zusätzlich auf Art. 6 Abs. 1 Buchst. f DSGVO. Unser berechtigtes Interesse besteht in einem sicheren, verfügbaren und wirtschaftlich tragfähigen Betrieb.</p>
+      <p>Für die Bereitstellung der angeforderten Online-Funktionen gilt Art. 6 Abs. 1 Buchst. b DSGVO. Für die Hintergrundaktualisierung und den technischen Abgleich gilt Art. 6 Abs. 1 Buchst. f DSGVO. Unser Interesse ist, veraltete oder fehlerhafte Ausgaben zu korrigieren und unnötige Datenübertragungen zu vermeiden. Angaben zu technischen Protokollen finden Sie in Abschnitt 6.</p>
 
-      <h2>6. CLOUDFLARE, HOSTING UND SICHERHEITSTELEMETRIE</h2>
+      <h2>5. Buchdaten, Coverbilder und Barcode-Scan</h2>
 
-      <p>RealityForge verwendet für die App-API und Kataloginfrastruktur Dienste von Cloudflare, insbesondere Workers, D1, R2 und Workers Analytics Engine. Anbieter ist unter anderem Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, einschließlich verbundener Gesellschaften. Cloudflare kann bei technischen Anfragen IP-Adressen, Verbindungs-, Betriebs- und Sicherheitsdaten verarbeiten.</p>
+      <h3>Buchdaten und Cover aus unserem Katalog</h3>
 
-      <p>D1 enthält hauptsächlich Manga-, Reihen-, Katalog-, Release- und technische Verwaltungsdaten; R2 dient unter anderem dem Speichern von Coverbildern. Der für Manga-Cover eingesetzte R2-Bucket ist für eine EU-Jurisdiktion konfiguriert. Das bedeutet nicht, dass jede Netzwerkverbindung oder jede Sicherheitsverarbeitung durch Cloudflare ausschließlich in der EU stattfindet.</p>
+      <p>Unsere Produktdaten stammen unter anderem aus dem Verzeichnis Lieferbarer Bücher (VLB) der MVB GmbH, von Verlagen und Händlern sowie für englische Ausgaben aus der Amazon Creators API. Buchdaten und Cover können unabhängig von Ihrer Nutzung im Katalog vorliegen.</p>
 
-      <p>Zum Schutz vor missbräuchlichen API-Anfragen und unverhältnismäßigen Infrastrukturkosten betreibt RealityForge eine eigene begrenzte Sicherheitstelemetrie für bestimmte öffentliche API-Routen. Dabei wird die Quell-IP im Backend-Arbeitsspeicher mit einem geheimen serverseitigen Schlüssel per HMAC-SHA-256 verarbeitet. Gespeichert wird ein auf 128 Bit gekürzter pseudonymer HMAC-Wert zusammen mit einer groben Routenkategorie, HTTP-Methode, Anfragezählung und einem Zeitbezug. In diesen eigenen Analytics-Engine-Datensatz werden keine vollständigen Suchbegriffe, ISBNs, Manga-Titel, URL-Pfade mit persönlichen Parametern oder rohen IP-Adressen geschrieben. Das schließt die Verarbeitung von IP- und Verbindungsdaten in der Cloudflare-Netzinfrastruktur nicht aus.</p>
+      <p>Für fehlende Daten kann unser Server etwa eine ISBN an die MVB GmbH oder an Thalia übermitteln. Die Abfrage läuft über die Verbindung unseres Servers. Wir übermitteln Ihre Geräte-IP dabei nicht als Nutzerkennung an die Buchdatenquelle.</p>
 
-      <p>Ein auffälliges Anfragevolumen kann eine interne Sicherheitswarnung auslösen. Für deren Zustellung können Cloudflare und das geschäftliche Google-/Gmail-Postfach verwendet werden. Aus dieser Telemetrie werden keine persönlichen Manga-Empfehlungs- oder Werbeprofile erzeugt; sie löst keine automatische personenbezogene Sanktion aus. Unabhängig davon können infrastrukturelle Sicherheits- und Ratenbegrenzungsmechanismen bestehen.</p>
+      <h3>Direkte Verbindungen zu Amazon bei Covern</h3>
 
-      <p>Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO (Schutz vor Missbrauch, Ausfällen, Angriffen und unverhältnismäßigen Kosten). Die von RealityForge in Workers Analytics Engine geschriebenen Sicherheitsdaten werden nach Cloudflare-Angaben drei Monate gespeichert. Für weitere technische Infrastrukturprotokolle gelten die jeweiligen Aufbewahrungsregeln des Anbieters und die Erforderlichkeit für Betrieb, Sicherheit und Fehlerbehebung.</p>
+      <p>Für bestimmte englische Ausgaben ruft die App über unseren Dienst eine befristete Bildadresse ab. Ihr Gerät lädt das Bild direkt von Amazon, insbesondere von <a href="https://m.media-amazon.com/">m.media-amazon.com</a> oder <a href="https://images-na.ssl-images-amazon.com/">images-na.ssl-images-amazon.com</a>. Amazon erhält die IP-Adresse, den Zeitpunkt, die Bildadresse und technische Verbindungsdaten. Aus der Bildadresse kann Amazon auf die angezeigte Ausgabe schließen.</p>
 
-      <p>Informationen: <a href="https://www.cloudflare.com/de-de/privacypolicy/">https://www.cloudflare.com/de-de/privacypolicy/</a><br>Datenverarbeitungsbedingungen: <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">https://www.cloudflare.com/cloudflare-customer-dpa/</a><br>Aufbewahrung Analytics Engine: <a href="https://developers.cloudflare.com/analytics/analytics-engine/limits/">https://developers.cloudflare.com/analytics/analytics-engine/limits/</a></p>
+      <p>Das geschieht gegebenenfalls schon beim Blättern durch eine Liste, auch wenn Sie keinen Kauf-Link öffnen und die Nutzungsanalyse deaktiviert ist.</p>
 
-      <h2>7. MANGA-DATEN, VLB UND COVERQUELLEN</h2>
+      <p>Die App verarbeitet das Bild zur Anzeige. Die Zwischenspeicherung dieser Bilder im Arbeitsspeicher- und Festplatten-Cache der Bildbibliothek ist deaktiviert. Für Amazons eigene Verarbeitung gelten die in Abschnitt 17 verlinkten Datenschutzhinweise.</p>
 
-      <p>RealityForge bezieht Produktinformationen und Coverbilder serverseitig unter anderem aus dem Verzeichnis Lieferbarer Bücher (VLB) der MVB GmbH, Braubachstraße 16, 60311 Frankfurt am Main. Die Android-App greift nicht selbst mit VLB-Zugangsdaten auf diese Schnittstelle zu. Abhängig vom Cachezustand kann das Backend eine angefragte ISBN zur Produkt- oder Coverabfrage an VLB übermitteln. Die IP-Adresse des anfragenden App-Nutzers wird dabei nicht gezielt als Nutzerkennung an VLB weitergegeben.</p>
+      <p>Der Abruf angeforderter Produktdaten beruht auf Art. 6 Abs. 1 Buchst. b DSGVO. Für die direkte Einbindung der Produktbilder und die Bereitstellung eines aktuellen Bildbestands stützen wir uns auf Art. 6 Abs. 1 Buchst. f DSGVO. Unser Interesse liegt darin, Ausgaben zuverlässig unterscheidbar zu machen und die Bilder über die dafür vorgesehene Quelle bereitzustellen. Die Zuordnung von Partnerverkäufen ist in Abschnitt 10 gesondert erläutert.</p>
 
-      <p>Falls kein geeignetes VLB-Cover verfügbar ist, kann das Backend im Rahmen des dafür vorgesehenen technischen Ablaufs auf ein geprüftes Thalia-Cover zurückgreifen. Solche serverseitigen Produkt- und Coverabfragen sind von der bewussten Weiterleitung an einen externen Shop zu unterscheiden.</p>
+      <h3>Barcode-Scan und eigene Bilder</h3>
 
-      <p>Die Verarbeitung produktbezogener Anfragedaten erfolgt zur Bereitstellung der angeforderten Funktion nach Art. 6 Abs. 1 Buchst. b DSGVO; produktbezogene Caches und die wirtschaftliche und zuverlässige Bereitstellung ergänzend nach Art. 6 Abs. 1 Buchst. f DSGVO.</p>
+      <p>Wenn Sie den ISBN-Scanner starten, öffnet sich der Google Code Scanner der Google Play-Dienste. Laut Google wird das Kamerabild auf dem Gerät ausgewertet. Google speichert dabei weder die Bilddaten noch das Scanergebnis. Die App erhält das erkannte Ergebnis und kann die ISBN zur Buchsuche an unsere API übermitteln. Für Bereitstellung und Aktualisierung des Scannermoduls kann Google technische Geräte-, App- und Verbindungsdaten verarbeiten. Sie können die ISBN auch manuell eingeben.</p>
 
-      <p>MVB: <a href="https://mvb-online.de/datenschutz/">https://mvb-online.de/datenschutz/</a><br>Thalia: <a href="https://www.thalia.de/hilfe/rechtliches/datenschutz">https://www.thalia.de/hilfe/rechtliches/datenschutz</a></p>
+      <p>Für eigene Cover wählen Sie gezielt ein Bild über den Android-Systemdialog aus oder verwenden eine externe Kamera-App. Manga Tracker benötigt dafür keinen allgemeinen Zugriff auf Ihre Galerie und keine eigene Kameraberechtigung. Eigene Bilder werden lokal verarbeitet und können Teil Ihrer Sicherung sein. Die Kamera-App kann eine eigene Kopie speichern. Für Scan und Bildübernahme gilt Art. 6 Abs. 1 Buchst. b DSGVO.</p>
 
-      <h2>8. FREIWILLIGE NUTZUNGSANALYSE MIT GOOGLE ANALYTICS FOR FIREBASE</h2>
+      <h2>6. Hosting, Betrieb und Schutz vor Missbrauch</h2>
 
-      <h3>8.1 Anbieter und technische Grundsätze</h3>
+      <p>Für unsere API, Datenbanken, Cover und Sicherheitsdienste nutzen wir Cloudflare, insbesondere Cloudflare, Inc. (USA) und verbundene Gesellschaften. Dazu gehören Workers, D1, R2 und Workers Analytics Engine. Cloudflare verarbeitet für die Übermittlung und Absicherung insbesondere IP-Adressen, Verbindungsdaten, Zeitpunkt, angeforderte Ressourcen und technische Fehler- und Sicherheitsinformationen.</p>
 
-      <p>Die App enthält Google Analytics for Firebase. Wesentlicher Ansprechpartner für Google-Dienste im Europäischen Wirtschaftsraum ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; je nach Dienst können weitere Google-Gesellschaften beteiligt sein.</p>
+      <p>In den technischen Aufrufprotokollen von Cloudflare Workers können auch Teile der Anfrageadresse einschließlich Suchparametern, Produktkennungen und IP-Adressen vorkommen. Für Workers Logs beträgt die maximale Aufbewahrungsdauer nach Anbieterangaben sieben Tage. Davon zu unterscheiden sind die folgenden eigenen Auswertungen.</p>
 
-      <p>Die Nutzungsanalyse ist standardmäßig ausgeschaltet. In Version 1.0.4 gibt es hierfür eine einzige freiwillige Einwilligung. Der anfängliche Dialog bietet die Entscheidungen „Erlauben“ und „Nicht erlauben“. „Erlauben“ aktiviert nach erfolgreicher Speicherung die nachfolgend beschriebenen Funktions- und Ablaufanalysen gemeinsam; „Nicht erlauben“ hält beide ausgeschaltet. Auch beim Schließen des Dialogs wird die Analyse nicht aktiviert. Eine Ablehnung hat keine Auswirkungen auf die grundlegende App-Nutzung.</p>
+      <ul role="list">
+        <li>Bei langsamen oder fehlgeschlagenen Abrufen speichern wir begrenzte Stichproben, etwa Antwortzeit, Status, technische Anfragekennung, Rechenzentrum und bei Monats- oder Coverabfragen gegebenenfalls Monat oder ISBN. Die Gruppen dieser Diagnosestichproben werden im regulären Betrieb sieben Tage nach der letzten zugehörigen Beobachtung bereinigt.</li>
+        <li>Zum Erkennen ungewöhnlich vieler Anfragen errechnen wir für ausgewählte Schnittstellen aus der IP-Adresse mit einem geheimen Schlüssel ein Pseudonym (HMAC). In der dafür eingesetzten Workers Analytics Engine stehen dieses Pseudonym, die Art des Aufrufs, die HTTP-Methode, Anzahl und Zeitbezug. In diesem Datensatz speichern wir keine ungekürzten IP-Adressen, Suchtexte, Buchtitel oder ISBNs. Die Aufbewahrungsdauer beträgt drei Monate.</li>
+        <li>Auffällige Zugriffsmuster können zu einer technischen Begrenzung von Anfragen und zu einer internen Warnung führen. Warnungen können verkürzte Pseudonyme und Zugriffszahlen enthalten und über Cloudflare und unser Google-Mailpostfach zugestellt werden. Vorfallunterlagen bewahren wir auf, solange sie zur Untersuchung, Abwehr oder Klärung konkreter Ansprüche erforderlich sind.</li>
+      </ul>
 
-      <p>Frühere, unter einer älteren Einwilligungsregelung gespeicherte Entscheidungen werden für Version 1.0.4 nicht automatisch als neue Zustimmung übernommen. Bei betroffenen bestehenden Installationen fragt die App die gemeinsame Entscheidung einmal erneut ab. Bis zu einer wirksam gespeicherten Zustimmung bleiben eigene Analyseereignisse gesperrt. Zuvor gesperrte Ereignisse werden nicht gesammelt, um sie später nachzusenden.</p>
+      <p>Diese Verarbeitung dient der Verfügbarkeit, der Fehlersuche und dem Schutz vor Angriffen, Missbrauch und unverhältnismäßigen Betriebskosten. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Diese technischen Schutzmaßnahmen arbeiten unabhängig von der freiwilligen Nutzungsanalyse.</p>
 
-      <h3>8.2 Welche Nutzungsdaten ausgewertet werden können</h3>
+      <p>Wir übertragen Daten zwischen App und unseren öffentlichen Diensten verschlüsselt über HTTPS. Zugang zu geschützten Verwaltungsfunktionen erhalten nur hierzu berechtigte Personen. Auch anhand pseudonymer Daten können einzelne Anfragen oder Installationen wiedererkannt werden.</p>
 
-      <p>Mit der gemeinsamen Einwilligung kann RealityForge grundlegende Nutzungsstatistiken zur Verbesserung der App erheben. Dazu zählen beispielsweise allgemein bezeichnete aufgerufene App-Bereiche, generische Such- und Scanabschlüsse, Ergebnisarten und -zahlen, Aktionen in Bibliothek, Favoriten und Einkaufsliste, Budgetänderungen ohne Budgetbetrag, Sortier- und Filteraktionen, Benachrichtigungsinteraktionen, das Öffnen eines Teilen- oder Bewertungsablaufs sowie allgemeine Interaktionen mit externen Kaufmöglichkeiten.</p>
+      <h2>7. Freiwillige Nutzungsanalyse mit Google Analytics for Firebase</h2>
 
-      <p>Zusätzlich können zusammenhängende Nutzungsschritte ausgewertet werden, etwa Navigation und Zurück-Navigation, bewusste Aktionen, Beginn, Fortsetzung, Erfolg, Abbruch oder technische Fehler eines Such-, Scan-, Import- oder Erfassungsvorgangs. Hinzu kommen Vordergrund- und Hintergrundwechsel der App sowie grob klassifizierte zuletzt erfasste Aktionen. Dies kann helfen, typische Nutzungspfade zu verstehen und die vor einer später von Google gemeldeten Deinstallation erfassten Schritte auszuwerten. Der tatsächliche Grund einer Deinstallation oder ihr exakter Zeitpunkt lassen sich daraus nicht verlässlich feststellen.</p>
+      <h3>Ihre Wahl</h3>
 
-      <p>Die eigene App-Erfassung verwendet eine geschlossene Liste zulässiger Ereignisse und Parameter und lediglich grobe Kategorien. Eine Aktion wie das Hinzufügen zur Bibliothek kann eine Ereignis- oder Stückzahl enthalten; daraus wird jedoch keine vollständige persönliche Sammlung an Analytics übertragen. Die von RealityForge definierten Analyseereignisse enthalten insbesondere keine konkreten ISBNs, Manga-Titel, Reihenschlüssel, eingegebenen Suchtexte, privaten Notizen, persönlichen Listeninhalte, Budgetbeträge, Preise, Coverbilder, vollständigen Affiliate-URLs oder persönlichen E-Mail-Adressen. Es wird kein vollständiger Verlauf konkreter Manga, Suchbegriffe oder Bestände und keine permanente eigene geräteübergreifende Journey-Kennung erfasst.</p>
+      <p>Die Nutzungsanalyse ist zunächst ausgeschaltet. Sie können im Dialog „Erlauben“ oder „Nicht erlauben“ wählen. Erfordert eine neue App-Version eine erweiterte Einwilligung, bleibt die erweiterte Messung bis zu Ihrer erneuten Zustimmung aus. Schließen Sie den Dialog ohne Zustimmung, bleibt die Analyse aus. Unter „Einstellungen“ können Sie die „Nutzungsanalyse“ jederzeit ein- oder ausschalten. Der Schalter gilt gemeinsam für Funktionsstatistiken und die Auswertung von Bedienabläufen. Er ist unabhängig von Push und Feedback.</p>
 
-      <p>Die zusätzlichen Ablaufereignisse verwenden aus technischen Kompatibilitätsgründen den festen Parameter „journey_consent=extended“. Dieser Parameter bezeichnet keinen gesonderten, für Nutzer unabhängig aktivierbaren Einwilligungszweck. Version 1.0.4 bietet nur die gemeinsame Zustimmung für beide Analysebereiche.</p>
+      <h3>Was wir auswerten</h3>
 
-      <p>Google Analytics kann zusätzlich eigene automatische Ereignisse und technische Angaben verarbeiten, zum Beispiel App-Starts, Sitzungen, Installations-/App-Instanzkennungen, App-Version, Betriebssystem, Gerätemodell und ungefähre geografische Zuordnung anhand technischer Verbindungsdaten. Google kann Ereignisse über App-Instanz- und Sitzungsinformationen in einem pseudonymen Nutzungskontext zuordnen. Ein von Google gemeldetes Ereignis wie „app_remove“ kann eine Deinstallation signalisieren, nicht aber ihren Beweggrund. RealityForge setzt keine eigene personenbezogene Nutzer-ID für Analytics. Die Erfassung der Android-Werbe-ID ist in der App deaktiviert; Berechtigungen für Werbe-ID beziehungsweise entsprechende AdServices-Zugriffe werden aus dem App-Manifest entfernt. Die App erteilt Google keine Einwilligung zu personalisierter Werbung oder zur Nutzung von Werbenutzerdaten.</p>
+      <p>Mit Ihrer Zustimmung nutzen wir Google Analytics for Firebase (Google Analytics 4), um zu verstehen, welche Funktionen genutzt werden, an welchen Stellen Abläufe scheitern und wie wir die App verbessern können. Für diese Dienste im Europäischen Wirtschaftsraum ist insbesondere Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, unser Ansprechpartner. Auch Google LLC in den USA kann Daten verarbeiten.</p>
 
-      <h3>8.3 Einwilligung, Einstellungen und Widerruf</h3>
+      <p>Je nach App-Version können insbesondere folgende Ereignisse an Google gehen.</p>
 
-      <p>Die freiwillige Nutzungsanalyse lässt sich in Version 1.0.4 über einen gemeinsamen Schalter „Nutzungsanalyse“ in den Einstellungen aktivieren und deaktivieren. Es gibt keine separate Zustimmung oder einen getrennten Schalter für die zusätzlichen Ablaufereignisse. Eine Einschaltung umfasst beide oben beschriebenen Analysebereiche; eine Ausschaltung beendet beide. Die Zustimmung zur Nutzungsanalyse ist unabhängig von der Entscheidung über Push-Benachrichtigungen und kann jederzeit mit Wirkung für die Zukunft widerrufen werden.</p>
+      <ul role="list">
+        <li>Aufruf und Wechsel von App-Bereichen, Vordergrund- und Hintergrundwechsel, Reihenfolge von Bedienhandlungen sowie Beginn, Abschluss, Abbruch oder Fehler eines Vorgangs.</li>
+        <li>Nutzung von Suche, Barcode-Scan, Filtern und Sortierung, gewählte Katalogsprache, Art und Anzahl von Ergebnissen sowie Hinzufügen oder Entfernen von Einträgen.</li>
+        <li>Bedienung von Empfehlungen, Favoriten, Bibliothek, Einkaufsliste, Kaufplanung, Budget, Sicherungen und Lesestatistik. Dazu zählen etwa die gewählte Diagrammansicht, das Speichern eines Lesetags oder der Abschluss eines Bands und die Unterscheidung zwischen aktuellem und nachgetragenem Eintrag.</li>
+        <li>Interaktionen mit Mitteilungen, Teilen, Bewertungen und externen Kanälen. Bei Shop-Angeboten können wir messen, ob eine Schaltfläche sichtbar war, angetippt wurde und ob Android die Weiterleitung angenommen hat. Eine solche Messung belegt keinen Kauf.</li>
+      </ul>
 
-      <p>Nach einem vollständigen Widerruf stoppt die App eigene Analyseereignisse und versucht zusätzlich, die Firebase-Analytics-Erfassung abzuschalten, die Analytics-Speicherzustimmung zu widerrufen und lokale Analytics-Informationen zurückzusetzen. Schlägt ein technischer Schritt fehl, blockiert die App neue eigene Analyseereignisse und zeigt einen entsprechenden Status. Bereits früher rechtmäßig übermittelte Daten verschwinden dadurch nicht zwangsläufig sofort aus Googles Systemen.</p>
+      <p>Wir begrenzen die von uns festgelegten Analyseereignisse auf vorgegebene Kategorien und Zählwerte. Sie enthalten keine ISBNs, Titel, konkreten Suchtexte, privaten Notizen, Feedbacktexte, E-Mail-Adressen, Coverbilder, konkreten Lesedaten, Geldbeträge, vollständigen Partnerlinks oder Push-Token. Wir vergeben für Analytics keine eigene persönliche Nutzer-ID.</p>
 
-      <h3>8.4 Rechtsgrundlage und Speicherdauer</h3>
+      <p>Google kann zusätzlich automatisch App-Starts, Sitzungen, Erstöffnungen, Aktualisierungen und unter Android auch eine Deinstallation erfassen. App-Instanz- und Sitzungskennungen, Zeitangaben, App-Version, Betriebssystem, Sprache und technische Gerätedaten können Ereignisse einer Installation zuordnen. So lassen sich etwa typische Abläufe vor einem Abbruch oder einer Deinstallation auswerten. Die Auswertung ist pseudonym. Den Grund einer Deinstallation erfahren wir daraus nicht.</p>
 
-      <p>Rechtsgrundlage für die gemeinsame Nutzungsanalyse einschließlich der Funktions- und Ablaufauswertung ist die freiwillige Einwilligung nach Art. 6 Abs. 1 Buchst. a DSGVO sowie für einwilligungsbedürftige Speicher- oder Zugriffsvorgänge auf dem Endgerät § 25 Abs. 1 TDDDG. Die Rechtmäßigkeit der vor dem Widerruf erfolgten Verarbeitung bleibt unberührt.</p>
+      <p>Aus der IP-Adresse kann Google eine ungefähre geografische Zuordnung wie Land und Region ableiten. Die App fragt hierfür keine GPS-Position ab. Für neue Daten sind in unserer Analytics-Konfiguration Google-Signale, detaillierte Standort- und Gerätedatenerfassung, personalisierte Werbung und die erweiterte Firebase-Zielgruppenintegration deaktiviert.</p>
 
-      <p>Nach dem zuletzt dokumentierten Konfigurationsstand der eingesetzten Analytics-Property sind zwei Monate für Ereignisdaten und 14 Monate für Nutzerdaten vorgesehen; die Nutzeraufbewahrungsfrist kann sich bei weiterer Aktivität zurücksetzen. Diese Einstellungen beziehen sich auf bestimmte Daten auf Ereignis- beziehungsweise Nutzerebene, nicht notwendig auf jede aggregierte Auswertung oder alle technischen Google-Daten. Ein gesonderter BigQuery-Rohdatenexport ist für diese App-Version nicht als laufende zusätzliche Verarbeitung freigegeben.</p>
+      <p>Frühere Daten können noch detailliertere regionale Angaben wie die Stadt und Angaben zum Gerätemodell enthalten. Die Erfassung der Android-Werbe-ID ist in der App ausgeschaltet. Die App erteilt keine Freigabe zur Nutzung von Analysedaten für personalisierte Anzeigen.</p>
 
-      <p>Firebase: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a><br>Datenerfassung: <a href="https://firebase.google.com/docs/analytics/android/configure-data-collection">https://firebase.google.com/docs/analytics/android/configure-data-collection</a><br>SDK-Datenangaben: <a href="https://firebase.google.com/docs/android/play-data-disclosure">https://firebase.google.com/docs/android/play-data-disclosure</a><br>Google: <a href="https://policies.google.com/privacy?hl=de">https://policies.google.com/privacy?hl=de</a></p>
+      <h3>Widerruf und Aufbewahrung</h3>
 
-      <h2>9. PUSH-BENACHRICHTIGUNGEN UND BETREIBER-MITTEILUNGEN</h2>
+      <p>Mit dem Ausschalten der Nutzungsanalyse widerrufen Sie Ihre Einwilligung für die Zukunft. Die App sperrt neue eigene Analyseereignisse und veranlasst die Abschaltung der SDK-Erfassung und das Zurücksetzen lokaler Analysedaten. Ohne Zustimmung unterdrückte Ereignisse übermittelt sie später nicht nachträglich. Wenn die App einen Fehler beim Abschalten anzeigt, können Sie den Vorgang wiederholen. Bereits bei Google gespeicherte Daten werden durch den Schalter nicht automatisch sofort gelöscht.</p>
 
-      <h3>9.1 Freiwillige Aktivierung und lokale Einstellungen</h3>
+      <p>Für Detailauswertungen in Google Analytics sind zwei Monate für Ereignisdaten und 14 Monate für Nutzerdaten eingestellt. Bei erneuter Aktivität kann die 14-monatige Frist neu beginnen. Zusammengefasste Berichte ohne Bezug zu einzelnen Installationen können darüber hinaus für langfristige Vergleiche erhalten bleiben. Für die Analyse gilt Art. 6 Abs. 1 Buchst. a DSGVO, für den damit verbundenen Zugriff auf Ihr Gerät § 25 Abs. 1 TDDDG.</p>
 
-      <p>Manga Tracker besitzt einen Benachrichtigungsbereich innerhalb der App, der unabhängig von externen Push-Benachrichtigungen nutzbar ist. Zusätzlich kann der Nutzer freiwillig Systembenachrichtigungen aktivieren. Auch in Version 1.0.4 beginnt Push bei neuen Installationen deaktiviert, unabhängig von der Android-Version. Für bisherige Installationen werden nach einem Update nur solche älteren Aktivierungen fortgeführt, für die eine dokumentierte bewusste Nutzerentscheidung vorliegt. Eine bisherige bloß voreingestellte Aktivierung ohne solchen Nachweis wird nicht als Einwilligung behandelt. Bereits ausdrücklich ausgeschaltete Push-Funktionen bleiben aus.</p>
+      <h2>8. Mitteilungen und freiwillige Push-Benachrichtigungen</h2>
 
-      <p>Erst nach einer bewussten Aktivierung in der App und bei bestehender Android-Systemfreigabe wird die technische Registrierung beziehungsweise das Abonnement für Push veranlasst. Ab Android 13 ist dafür zusätzlich die Benachrichtigungsberechtigung des Systems erforderlich. Nutzer können den Push-Hauptschalter und die Kategorien „App-Mitteilungen“, „Meine Reihen“, „Erscheinungstermine“, „Einkaufsliste“ und „Neuheiten &amp; Rückkehr“ gesondert verwalten. Eine Kategorieauswahl allein aktiviert einen ausgeschalteten Push-Hauptschalter nicht. Auch die Android-Geräteeinstellungen können die Anzeige unterbinden.</p>
+      <p>Allgemeine Hinweise, Katalogänderungen und Informationen über erforderliche Updates kann die App auch bei ausgeschaltetem Push von unserem Dienst abrufen. Welche Hinweise zur installierten Version oder zu Ihren Reihen passen, wird auf dem Gerät bestimmt. Für die Bereitstellung des Mitteilungsbereichs gilt Art. 6 Abs. 1 Buchst. b DSGVO. Sicherheits- und Kompatibilitätsprüfungen dienen dem Schutz der App und der Schnittstellen (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
 
-      <h3>9.2 Firebase Cloud Messaging und lokale persönliche Zuordnung</h3>
+      <p>Für Systembenachrichtigungen aktivieren Sie Push in der App. Zusätzlich ist die jeweils erforderliche Android-Freigabe nötig. Sie können einzelne Kategorien wie Mitteilungen der App, eigene Reihen oder Einkaufsliste auswählen. Um Ihre Push-Einwilligung zu widerrufen, schalten Sie Push in der App aus. Über Android können Sie außerdem die Anzeige von Benachrichtigungen unterbinden.</p>
 
-      <p>Für die technische Zustellung nutzt die App Firebase Cloud Messaging (FCM) von Google. Über ein gemeinsames technisches Topic werden grundsätzlich nicht personalisierte Datensignale verteilt, etwa Ereignisart, Revisionsnummer, Datum und globale Release-Anzahl. Es werden keine eigenen Nutzer-, ISBN- oder Reihen-Topics für einzelne Sammlungen angelegt. Die App ruft nach einem Signal die benötigten öffentlichen Informationen ab und gleicht sie lokal mit Bibliothek, Favoriten und Einkaufsliste ab. Die vollständigen persönlichen Bestände werden hierfür nicht an FCM oder das RealityForge-Backend übermittelt.</p>
+      <p>Zur Zustellung nutzt Google Firebase Cloud Messaging (FCM) eine Firebase-Installationskennung, ein Registrierungstoken, die Zugehörigkeit zu einem gemeinsamen Nachrichtenkanal und technische Verbindungs-, App- und Gerätedaten.</p>
 
-      <p>Google kann für FCM insbesondere eine Firebase-Installationskennung (FID), Registrierungsinformationen beziehungsweise -token, Topic-Zuordnungen sowie technische App-, Geräte- und Verbindungsdaten verarbeiten. RealityForge führt keine eigene personenbezogene Datenbank der FCM-Registrierungstoken. Bei Deaktivierung versucht die App, das Abonnement und den vorhandenen Token zu löschen beziehungsweise weitere Zustellung technisch zu beenden; fehlgeschlagene technische Schritte können später erneut abgeglichen werden. Eine solche Tokenlöschung bedeutet nicht automatisch die sofortige Löschung der FID oder aller technischen Google-Daten.</p>
+      <p>Allgemeine Signale veranlassen die App, öffentliche Informationen abzurufen und lokal mit Bibliothek, Favoriten und Einkaufsliste abzugleichen. Wir legen keine nutzer- oder reihenspezifischen Kanäle an und führen keine eigene Liste persönlicher Push-Token. Je nach Android-Einstellung können Hinweise zu Ihren Manga auf dem Sperrbildschirm sichtbar sein.</p>
 
-      <p>Die Zustellung hängt unter anderem von Netzwerkverbindung, Energiesparmechanismen und Android-Vorgaben ab. Katalogsignale können bewusst zeitversetzt verarbeitet werden. Eine bestimmte Zustellzeit wird nicht garantiert.</p>
+      <p>Beim Ausschalten veranlasst die App die Löschung des Zustellungstokens. Bei Verbindungsproblemen kann sie den Vorgang wiederholen. Die Firebase-Installationskennung wird dadurch nicht zwangsläufig gelöscht. Google nennt derzeit 270 Tage Inaktivität als Auslöser einer automatischen Löschung der Installationskennung. Nach der Löschung der Kennung entfernt Google die zugehörigen Daten nach eigenen Angaben innerhalb von 180 Tagen aus den betroffenen aktiven Systemen und Sicherungen.</p>
 
-      <h3>9.3 App-Mitteilungen der Stufen Normal, Wichtig und Update erforderlich</h3>
+      <p>Für die freiwillige Push-Registrierung und Zustellung gelten Art. 6 Abs. 1 Buchst. a DSGVO und, soweit auf das Endgerät zugegriffen wird, § 25 Abs. 1 TDDDG.</p>
 
-      <p>Version 1.0.4 unterstützt allgemeine Mitteilungen des App-Betreibers, sofern der entsprechende öffentliche Dienst verfügbar ist. Diese werden aus einem öffentlichen Mitteilungsfeed abgerufen und nach App-Version beziehungsweise Gültigkeitszeitraum lokal angezeigt. Dazu können normale Hinweise im Benachrichtigungsbereich, wichtig gekennzeichnete Hinweise mit einem Dialog beim nächsten geeigneten App-Start sowie Hinweise auf ein erforderliches App-Update gehören.</p>
+      <h2>9. Freiwilliges Feedback und Meldungen zu Buchdaten</h2>
 
-      <p>Wenn der Nutzer Push und die Kategorie „App-Mitteilungen“ aktiviert hat, kann ein zusätzliches globales FCM-Signal einen zeitnahen Abruf auslösen und eine Android-Systembenachrichtigung ermöglichen. Ein solcher Impuls enthält nicht den vollständigen Mitteilungstext und keine persönlichen Sammlungsdaten. Die bloße Anzeige von Betreiberinformationen innerhalb der App ist nicht von einer Push-Einwilligung abhängig.</p>
+      <h3>Welche Funktion ist verfügbar?</h3>
 
-      <p>Eine technische Versionssperre darf nur greifen, wenn die hierfür getrennt vorgesehenen Sicherheits- und Verfügbarkeitsprüfungen erfolgreich sind. Dazu gehören ein aktiver freigegebener Backend-Zustand und eine geräteseitige Verfügbarkeitsprüfung über die Google-Play-Updatefunktionen. Hierfür können Google Play technische Angaben zur installierten App beziehungsweise zu verfügbaren Updates verarbeiten. Die Versionssperre ist keine Werbefunktion und nicht an die Nutzungsanalyse-Einwilligung oder die Push-Einwilligung gekoppelt. Sie wird durch das Vorhandensein dieser App-Funktion nicht automatisch aktiviert.</p>
+      <p>Derzeit ist der Versand über das Feedback-Formular auf einen freigeschalteten Testbetrieb beschränkt. Die öffentliche Annahme ist ausgeschaltet. Sie können uns unabhängig davon per E-Mail kontaktieren. Die lokalen Bewertungen unter „Für dich“ lösen keine Einsendung aus.</p>
 
-      <h3>9.4 Rechtsgrundlagen</h3>
+      <h3>Was wird beim Senden verarbeitet?</h3>
 
-      <p>Die freiwillige technische FCM-Registrierung und externe Push-Zustellung erfolgen auf Grundlage der ausdrücklich erteilten Einwilligung gemäß Art. 6 Abs. 1 Buchst. a DSGVO und, soweit erforderlich, § 25 Abs. 1 TDDDG. Die Bereitstellung des ausdrücklich angeforderten lokalen Benachrichtigungsbereichs sowie der Abruf allgemein verfügbarer Betreiberinformationen dienen der App-Funktion nach Art. 6 Abs. 1 Buchst. b DSGVO. Sicherheitsrelevante Informationen und eine technisch notwendige Versionskompatibilitätsprüfung können ergänzend auf Art. 6 Abs. 1 Buchst. f DSGVO gestützt werden; das berechtigte Interesse liegt in der Sicherheit und Funktionsfähigkeit der App und ihrer Schnittstellen. Eine Entscheidung gegen Push schränkt die Grundfunktionen der App nicht ein.</p>
+      <p>Ein Entwurf wird auf Ihrem Gerät gespeichert und bleibt dort, bis Sie ihn verwerfen, ersetzen oder die zugehörigen App-Daten löschen. Erst wenn Sie den Versand auslösen, übermittelt die App die Meldung über eine verschlüsselte Verbindung an unseren Dienst. Auch wenn eine Bestätigung ausbleibt, kann die Meldung bereits eingegangen sein. Eine eindeutige Anfragekennung ermöglicht die Wiederholung ohne doppelte Speicherung derselben Meldung.</p>
 
-      <p>FCM: <a href="https://firebase.google.com/docs/cloud-messaging/android/get-started">https://firebase.google.com/docs/cloud-messaging/android/get-started</a><br>Firebase-Installationskennungen: <a href="https://firebase.google.com/docs/projects/manage-installations">https://firebase.google.com/docs/projects/manage-installations</a><br>Firebase-SDK-Datenangaben: <a href="https://firebase.google.com/docs/android/play-data-disclosure">https://firebase.google.com/docs/android/play-data-disclosure</a></p>
+      <p>Wir verarbeiten die gewählte Kategorie, Ihre Beschreibung, App- und Android-Version, Zeitangaben und bei einer Manga-Meldung die ausgewählte ISBN, Produkt- oder Ankündigungskennung. Eine E-Mail-Adresse ist freiwillig und dient möglichen Rückfragen. Die App hängt weder Ihre Bibliothek noch Sicherungen oder Geräteprotokolle an. Bitte geben Sie keine Passwörter, Gesundheitsdaten, privaten Angaben zu anderen Personen oder sonstigen vertraulichen Inhalte in den Freitext ein.</p>
 
-      <h2>10. ISBN-BARCODE-SCANNER ÜBER GOOGLE PLAY-DIENSTE</h2>
+      <p>Für Empfangsbestätigung, Schutz vor Wiederholungen und Missbrauch verwenden wir zufällige Kennungen für die Feedback-Installation und die Anfrage sowie daraus gebildete Prüfwerte. Für die Zugriffszähler bilden wir aus der IP-Adresse mit einem geheimen Schlüssel ein täglich wechselndes Pseudonym. Die IP-Adresse wird für die Verbindung selbst verarbeitet. Die Feedback-Kennung ist von der Werbe-ID und der Android-ID unabhängig.</p>
 
-      <p>Für den freiwillig gestarteten Barcode-Scan verwendet die App den Google Code Scanner aus den Google Play-Diensten. Die Bilderkennung erfolgt nach Angaben von Google auf dem Gerät; Google speichert weder die Bilddaten noch die Scanergebnisse. Die App erhält das erkannte Barcode-Ergebnis, insbesondere eine ISBN, und kann sie zur angeforderten Produktabfrage an das RealityForge-Backend übertragen.</p>
+      <p>Im geschützten Testbetrieb kann die App Katalog- und Feedbackanfragen mit einem Schlüssel aus dem Android-Schlüsselspeicher signieren. Der private Schlüssel verbleibt auf dem Gerät. Der Dienst prüft Signatur und Zeitstempel anhand des hinterlegten öffentlichen Schlüssels.</p>
 
-      <p>Der Scanner fordert keine eigene Android-Kameraberechtigung für Manga Tracker an. Bei der Bereitstellung, erforderlichen Modulinstallation und Nutzung der Google Play-Dienste können gesondert technische App-, Geräte- und Verbindungsdaten durch Google verarbeitet werden. Soweit RealityForge hierbei personenbezogene Daten verarbeitet, ist die Rechtsgrundlage Art. 6 Abs. 1 Buchst. b DSGVO für die angeforderte Scanfunktion.</p>
+      <p>Die gesonderte Freigabe für Feedback gilt bis zu 14 Tage und kann früher aufgehoben werden. Nach Widerruf oder Ablauf werden die zugehörigen Berechtigungsdaten bei der Bereinigung entfernt. Der öffentliche Geräteschlüssel bleibt für den gesicherten Testzugang bis zur Entfernung der Gerätekonfiguration hinterlegt.</p>
 
-      <p>Informationen: <a href="https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner?hl=de">https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner?hl=de</a></p>
+      <h3>Wer sieht die Meldung und wann wird sie gelöscht?</h3>
 
-      <h2>11. EIGENE COVERBILDER AUS FOTOS, DATEIEN ODER KAMERA</h2>
+      <p>Berechtigte Mitglieder unseres Teams können das Original und eine angegebene Kontaktadresse in einer geschützten Ansicht einsehen und den Bearbeitungsstatus ändern. Die Meldungen werden bei Cloudflare in einer eigenen Datenbank gespeichert. Wir veröffentlichen sie nicht. Im derzeitigen Testbetrieb erfolgt keine Auswertung der Meldungen durch KI.</p>
 
-      <p>Bei eigenen Inventareinträgen können Nutzer über den Android-Foto- beziehungsweise Dateiauswahldialog ein Bild auswählen oder die externe Kamera-App nutzen. Manga Tracker fordert dafür keine allgemeine Galerie-Leseberechtigung und keine eigene Kameraberechtigung an. Übernommen wird das bewusst ausgewählte oder erstellte Bild. Die weitere Verarbeitung, Größenbegrenzung und Speicherung erfolgen grundsätzlich lokal; technische Bildmetadaten werden beim erneuten Speichern abhängig vom Verarbeitungspfad entfernt. Temporäre Dateien werden nach Möglichkeit bereinigt.</p>
+      <ul role="list">
+        <li>Offene Meldungen laufen spätestens 90 Tage nach Eingang ab. Erledigte oder als Spam markierte Meldungen laufen spätestens 30 Tage nach dem Statuswechsel ab. Die Grenze von 90 Tagen ab Eingang gilt auch dann. Eine angegebene Kontaktadresse hat dieselbe Frist.</li>
+        <li>Nach Fristablauf ist die Meldung über die Bearbeitungsansicht nicht mehr abrufbar. Die technische Löschung erfolgt bei der anschließenden Bereinigung. In den Wiederherstellungssystemen von Cloudflare D1 können Daten danach noch bis zu 30 Tage wiederherstellbar sein.</li>
+        <li>Technische Empfangsnachweise, Versuchs- und Missbrauchszähler werden sieben Tage, zusammengefasste Betriebszahlen 30 Tage vorgehalten.</li>
+      </ul>
 
-      <p>Eigene Cover werden nicht automatisch an das RealityForge-Backend oder Firebase übertragen. Sie können jedoch Bestandteil einer vom Nutzer selbst exportierten Backup-Datei werden.</p>
+      <p>Für eine vorzeitige Löschung können Sie uns unter <a href="mailto:realityforgeeu@gmail.com">realityforgeeu@gmail.com</a> kontaktieren. Falls vorhanden, helfen die Quittung oder der ungefähre Versandzeitpunkt bei der Zuordnung. Das Löschen des lokalen Entwurfs oder das Trennen des Testzugangs löscht eine bereits gesendete Meldung nicht.</p>
 
-      <h2>12. GOOGLE PLAY: BEWERTUNGEN UND APP-UPDATES</h2>
+      <p>Soweit wir eine Anfrage zur Nutzung der vereinbarten App-Funktionen bearbeiten, gilt Art. 6 Abs. 1 Buchst. b DSGVO. Für sonstige Hinweise, die freiwillige Rückfragemöglichkeit, die Prüfung von Katalogfehlern und die Absicherung des Versands gilt Art. 6 Abs. 1 Buchst. f DSGVO. Unsere Interessen sind die Bearbeitung Ihrer Meldung, die Verbesserung der Datenqualität und der Schutz des Dienstes vor missbräuchlichen oder doppelten Einsendungen.</p>
 
-      <p>Die App kann eine freiwillige Bewertungsaktion anbieten. Dabei öffnet Version 1.0.4 die Manga-Tracker-Seite in der Google-Play-App beziehungsweise ersatzweise im Browser. Ob tatsächlich eine Bewertung abgegeben wird und welchen Inhalt sie hat, erfährt RealityForge daraus nicht. Ein erfolgreicher Start dieses Vorgangs kann lokal für Achievements oder bei bestehender Einwilligung zur Nutzungsanalyse als allgemeines Analytics-Ereignis verarbeitet werden.</p>
+      <h2>10. Kaufmöglichkeiten und Partnerlinks</h2>
 
-      <p>Für angebotene und erforderliche App-Updates können Funktionen von Google Play zur Prüfung der Update-Verfügbarkeit eingesetzt werden. Die dabei durch Google verarbeiteten technischen Daten richten sich nach dessen Datenschutzinformationen. Die App überträgt hierfür keine persönliche Manga-Sammlung an Google Play.</p>
+      <p>Manga Tracker finanziert sich unter anderem über Affiliate-Links. Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Auch bei einer Vermittlung an Thalia über Awin können wir eine Provision erhalten. Sie können Manga Tracker ohne Öffnen dieser Links nutzen. Sie bestellen und bezahlen beim jeweiligen Händler.</p>
 
-      <p>Google: <a href="https://policies.google.com/privacy?hl=de">https://policies.google.com/privacy?hl=de</a></p>
+      <h3>Amazon</h3>
 
-      <h2>13. TEILEN VON MANGA UND DER APP</h2>
+      <p>Wenn Sie einen Kauf-Link oder einen verlinkten Bildhinweis öffnen, wechselt die App zur Amazon-App oder zum Browser. Die Adresse kann eine Produktkennung (ASIN), eine ISBN oder einen Suchparameter sowie unsere Partnerkennung enthalten. Amazon kann den Aufruf Ihrem Browser oder einem angemeldeten Amazon-Konto zuordnen. Die gesonderte Übertragung beim Laden von Covern ist in Abschnitt 5 beschrieben.</p>
 
-      <p>Nutzer können Manga oder einen Link zur App über den Android-Systemdialog an selbst gewählte externe Apps oder Empfänger weitergeben. Ein Manga-Link enthält gegebenenfalls die ISBN im URL-Pfad; der freigegebene Text kann auch Titelinformationen enthalten. Die Auswahl des Empfängers und die Weitergabe erfolgen bewusst durch den Nutzer. RealityForge erfährt über die Teilen-Funktion nicht, wer den Link tatsächlich erhalten hat. Der ausgewählte externe Anbieter verarbeitet übergebene Inhalte nach eigenen Datenschutzbedingungen.</p>
+      <h3>Thalia und Awin</h3>
 
-      <p>Bei erteilter Einwilligung zur Nutzungsanalyse kann das Öffnen der Teilen-Funktion als abstrakte Aktion analysiert werden, ohne konkrete ISBN oder ausgewählten Empfänger als eigenen Analyseparameter.</p>
+      <p>Die App kann zur Prüfung eines passenden Angebots die ISBN an unseren Dienst senden. Beim Öffnen des gekennzeichneten Links wird Ihr Browser oder die zuständige App über das Netzwerk der AWIN AG, Berlin, zur Thalia Bücher GmbH, Hagen, weitergeleitet. Bereits bei der Weiterleitung erhält Awin unter anderem die IP-Adresse, den Zeitpunkt, technische Browser- oder Geräteinformationen und die Kennungen für Produkt, Händler und Partner.</p>
 
-      <h2>14. ÖFFENTLICHE MANGA-LINKS UND APP LINKS</h2>
+      <p>Zur Zuordnung einer Vermittlung können Klickkennungen, Cookies und Transaktionsdaten verarbeitet werden. Aus Partnerberichten von Amazon oder Awin können wir beispielsweise Angaben zu Klicks, vermittelten Artikeln, Bestellzeitpunkten, Warenwerten, Stornierungen und Provisionen erhalten. Wir nutzen diese Daten zur Prüfung und Abrechnung der Vermittlung. Die App übergibt beim Öffnen der Links keine persönliche Bibliothek, Notizen oder Budgetplanung.</p>
 
-      <p>Neue freigegebene Manga-Links können insbesondere die Form <a href="https://mangatracker.de/manga/[ISBN]">https://mangatracker.de/manga/[ISBN]</a> haben. Ältere Links unter <a href="https://manga.realityforge.eu/manga/[ISBN]">https://manga.realityforge.eu/manga/[ISBN]</a> werden aus Kompatibilitätsgründen weiter unterstützt. Bei einem Websiteaufruf können der Betreiber der jeweiligen Webinfrastruktur technische Verbindungsdaten und die im Link enthaltene Produktkennung verarbeiten. Eine öffentliche Vorschauseite kann Manga-Produktinformationen und Cover aus dem RealityForge-Backend abrufen.</p>
+      <p>Soweit wir gemeinsam über die Erfassung und Übermittlung zur Provisionszuordnung entscheiden, sind RealityForge, die AWIN AG und die Thalia Bücher GmbH gemeinsam verantwortlich (Art. 26 DSGVO). Wir binden den Partnerlink ein und informieren über die Weiterleitung. Awin übernimmt die technische Zuordnung und Abrechnung. Thalia betreibt den Shop und meldet entsprechende Transaktionen an Awin.</p>
 
-      <p>Wenn Android die Adresse als App Link erkennt, wird sie gegebenenfalls unmittelbar in Manga Tracker geöffnet; andernfalls kann eine Webseite angezeigt werden. Eine im Link enthaltene ISBN wird zur bewusst angeforderten Produktabfrage verwendet. Die ISBN kann für Dritte sichtbar sein, denen ein solcher Link übermittelt wird.</p>
+      <p>Ihre Rechte zur gemeinsamen Verarbeitung können Sie bei jedem Beteiligten geltend machen. Uns erreichen Sie unter der Adresse in Abschnitt 1. Für Kundenkonten, Bestellungen und Zahlungen ist der jeweilige Händler selbst verantwortlich.</p>
 
-      <h2>15. EXTERNE KAUFAKTIONEN UND AFFILIATE-LINKS</h2>
+      <h3>Rechtsgrundlagen und Dauer</h3>
 
-      <p>Manga Tracker kann zu Angeboten bei Amazon und Thalia weiterleiten. Dabei handelt es sich um externe Affiliate-Kaufaktionen: RealityForge kann eine Provision erhalten, wenn ein qualifizierter Kauf zustande kommt. Für die Weiterleitung berechnet die App keine eigene Gebühr; Preise und Kaufbedingungen bestimmt der jeweilige externe Anbieter. Der externe Kauf und die Zahlungsabwicklung erfolgen nicht innerhalb von Manga Tracker.</p>
+      <p>Für das von Ihnen angeforderte Öffnen des Angebots gilt Art. 6 Abs. 1 Buchst. b DSGVO. Die Prüfung und Abrechnung von Vermittlungen dient unserem berechtigten Interesse an der Finanzierung der App und der korrekten Zuordnung von Provisionen (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
 
-      <p>Amazon: Beim bewusst ausgelösten Öffnen kann eine Amazon-Produkt- beziehungsweise Suchseite mit ASIN, ISBN oder sonstigen notwendigen Produktparametern und einer Amazon-Partnerkennung aufgerufen werden. Amazon erhält dabei die in der externen URL enthaltenen Angaben sowie übliche Verbindungsdaten und kann eigene Trackingverfahren einsetzen.</p>
+      <p>Nicht erforderliche Tracking-Cookies und vergleichbare Gerätezugriffe setzen eine vorherige Einwilligung voraus (§ 25 Abs. 1 TDDDG). Für die darauf beruhende personenbezogene Auswertung gilt Art. 6 Abs. 1 Buchst. a DSGVO. Weder die Zustimmung zur Nutzungsanalyse in Manga Tracker noch das bloße Öffnen eines Shops ersetzt eine solche Einwilligung. Sie können einen Händler auch direkt über seine Website aufrufen, ohne unseren Partnerlink zu nutzen.</p>
 
-      <p>Thalia/Awin: Zur Anzeige einer möglichen Kaufaktion kann Manga Tracker zuvor die Produkt-ISBN an das eigene Backend senden, um ein passendes Thalia-Angebot zu ermitteln. Beim ausdrücklichen Öffnen erfolgt die externe Weiterleitung über Awin zu Thalia. Die URL kann Produkt-, Händler-, Kampagnen- und Partnerkennungen enthalten. Awin, Thalia und deren technische Dienstleister können dabei Verbindungsdaten und im jeweiligen externen Angebot gegebenenfalls Cookies, Kennungen oder Einkaufsdaten verarbeiten.</p>
+      <p>Wir benötigen Abrechnungsdaten bis zur Klärung und Abrechnung der Provision einschließlich möglicher Stornierungen. Gesetzliche Aufbewahrungsfristen erläutern wir in Abschnitt 12. Awin nennt für Trackingdaten grundsätzlich bis zu drei Jahre. Für eigene interne Analysen kann Awin bestimmte pseudonymisierte Daten in begrenzten Fällen bis zu fünf Jahre speichern. Weitere Informationen sowie die Kontakt- und Datenschutzmöglichkeiten der Partner finden Sie in Abschnitt 17.</p>
 
-      <p>RealityForge übermittelt bei diesen Weiterleitungen keine vollständige private Bibliothek, persönlichen Notizen oder Monatsbudgets. Die App enthält hierfür kein Awin-Webtracking-SDK und keinen eigenen eingebetteten Shopping-WebView. Bei bestehender Einwilligung zur Nutzungsanalyse können allgemeine Kaufbutton-Interaktionen, erfolgreiche externe Öffnungen oder technische Öffnungsfehler ohne konkreten Manga-Titel, ISBN oder Affiliate-Link als eigene Analyseereignisse verarbeitet werden.</p>
+      <h2>11. Teilen, externe Kanäle und Google Play</h2>
 
-      <p>Rechtsgrundlage für das Laden angeforderter Angebote und das technisch notwendige Öffnen bewusst ausgewählter externer Links ist Art. 6 Abs. 1 Buchst. b DSGVO, soweit RealityForge die Verarbeitung verantwortet. Die weitere Verarbeitung durch den externen Shop oder das Affiliate-Netzwerk erfolgt in dessen eigener datenschutzrechtlicher Verantwortung und unterliegt dessen Einwilligungs- und Informationspflichten.</p>
+      <p>Wenn Sie einen Manga oder die App teilen, übergibt Manga Tracker den ausgewählten Text oder Link an den Android-Teilen-Dialog. Ein Manga-Link enthält regelmäßig die ISBN und kann von einem Titel begleitet werden. Die von Ihnen gewählte App, Empfänger und gegebenenfalls Dienste für Linkvorschauen können diese Angaben erhalten. Ein weitergeleiteter Link kann von anderen Personen geöffnet werden.</p>
 
-      <p>Amazon: <a href="https://www.amazon.de/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">https://www.amazon.de/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ</a><br>Amazon PartnerNet: <a href="https://partnernet.amazon.de/">https://partnernet.amazon.de/</a><br>Awin: <a href="https://www.awin.com/de/datenschutzerklarung">https://www.awin.com/de/datenschutzerklarung</a><br>Thalia: <a href="https://www.thalia.de/hilfe/rechtliches/datenschutz">https://www.thalia.de/hilfe/rechtliches/datenschutz</a></p>
+      <p>Manga-Links unter <a href="https://mangatracker.de/">https://mangatracker.de/</a> und <a href="https://manga.realityforge.eu/">https://manga.realityforge.eu/</a> öffnen je nach Geräteeinstellung die App oder eine Webseite. Beim Webaufruf verarbeiten wir über Cloudflare Verbindungsdaten und die im Link enthaltene Produktkennung zur Anzeige der Seite. Android kann zur Prüfung der Zuordnung zwischen App und Domain technische Dateien von der Website abrufen.</p>
 
-      <h2>16. KEINE EIGENEN NUTZERKONTEN, WERBE-SDKS ODER CRASHLYTICS</h2>
+      <p>Wenn Sie unsere Website, Instagram oder TikTok über die App öffnen, erhält der ausgewählte Dienst die angeforderte Adresse und Verbindungsdaten. Bei bestehender Anmeldung kann der Dienst den Besuch Ihrem Konto zuordnen. Über die Bewertungsfunktion öffnen Sie Google Play. Dort entscheiden Sie über eine Bewertung und deren Veröffentlichung. Eine öffentliche Rezension kann für uns und andere Personen sichtbar sein.</p>
 
-      <p>Manga Tracker verwendet in Version 1.0.4 keine RealityForge-Nutzerkonten für persönliche Sammlungen, kein AdMob, keine Banner- oder Interstitial-Werbenetzwerk-SDKs, keine eigenen Marketing-Pixel und kein Firebase Crashlytics. Hiervon zu unterscheiden sind die freiwilligen Google-Dienste Analytics und FCM, die Google Play-Dienste für Scanner/Updates, die bewusst aufgerufenen externen Affiliate-Shops sowie die Sicherheitsverarbeitung der Cloudflare-Infrastruktur.</p>
+      <p>Bei der Installation und bei Updates kann Google Play unter anderem App-Version, Geräte-, Verbindungs- und Kontoinformationen verarbeiten. Für erforderliche Aktualisierungen kann die App die Verfügbarkeit einer neuen Version über Google Play prüfen.</p>
 
-      <h2>17. KONTAKTAUFNAHME</h2>
+      <p>Google Play stellt uns zusammengefasste Statistiken zur Verfügung. Wenn Sie in Android der Übermittlung von Nutzungs- und Diagnosedaten an Google zugestimmt haben, können wir außerdem Berichte über Abstürze oder eine nicht reagierende App erhalten. Dazu können App- und Android-Version, Gerätemodell und die betroffene Stelle im Programmablauf gehören. Diese Android-Einstellung ist unabhängig von der Nutzungsanalyse in Manga Tracker. Die App verwendet kein Firebase Crashlytics.</p>
 
-      <p>Wenn Sie RealityForge per E-Mail kontaktieren, verarbeiten wir die übermittelten Kontaktdaten, den Inhalt der Anfrage und die erforderlichen Kommunikationsmetadaten, um die Anfrage zu bearbeiten und gegebenenfalls Rückfragen zu klären. Als geschäftlichen E-Mail-Dienst verwenden wir Google/Gmail. Dabei kann eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums stattfinden.</p>
+      <p>Für die von Ihnen ausgelösten Funktionen gilt Art. 6 Abs. 1 Buchst. b DSGVO. Die Auswertung technischer Fehler dient unserem berechtigten Interesse an einem stabilen und sicheren Betrieb (Art. 6 Abs. 1 Buchst. f DSGVO). Die von Ihnen gewählten Dienste verarbeiten die dortigen Konto-, Veröffentlichungs- und Kommunikationsdaten in eigener Verantwortung.</p>
 
-      <p>Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO bei vertragsbezogenen Anfragen beziehungsweise Art. 6 Abs. 1 Buchst. f DSGVO bei sonstigen Anfragen. Unser berechtigtes Interesse ist die sachgerechte Bearbeitung eingehender Kommunikation. Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr benötigt werden, sofern gesetzliche Aufbewahrungspflichten oder die Wahrung rechtlicher Ansprüche eine weitere Speicherung erfordern.</p>
+      <h2>12. E-Mail, Datenschutzanfragen und Aufbewahrung</h2>
 
-      <h2>18. BEREITSTELLUNG DIESER DATENSCHUTZERKLÄRUNG</h2>
+      <p>Wenn Sie uns schreiben, verarbeiten wir Ihre E-Mail-Adresse, gegebenenfalls Ihren Namen, den Inhalt, übermittelte Anhänge und technische Versanddaten. Wir verwenden dafür Google Mail (Gmail). Bitte übermitteln Sie nur die für Ihre Anfrage benötigten Informationen. Für eine gewöhnliche Supportanfrage brauchen wir keine vollständige Sicherung Ihrer Bibliothek.</p>
 
-      <p>Diese Erklärung wird auf der RealityForge-Website unter <a href="https://realityforge.eu/privacy-policy/manga-tracker/">https://realityforge.eu/privacy-policy/manga-tracker/</a> bereitgestellt. Die statische Website wird über GitHub Pages veröffentlicht. Bei ihrem Abruf können GitHub und gegebenenfalls beteiligte Infrastrukturbetreiber technische Verbindungs- und Sicherheitsdaten verarbeiten. Die Bereitstellung beruht, soweit wir verantwortlich sind, auf Art. 6 Abs. 1 Buchst. f DSGVO. Unser berechtigtes Interesse liegt in einer sicheren und allgemein erreichbaren Bereitstellung dieser gesetzlich erforderlichen Informationen.</p>
+      <p>Bei Anfragen zur Erfüllung unseres Nutzungsverhältnisses gilt Art. 6 Abs. 1 Buchst. b DSGVO. Andere Anfragen bearbeiten wir auf Grundlage unseres berechtigten Interesses, Anliegen zu beantworten und Fehler aufzuklären (Art. 6 Abs. 1 Buchst. f DSGVO). Für gesetzliche Datenschutzpflichten, insbesondere die Bearbeitung von Anträgen nach Art. 12 bis 22 DSGVO, gilt Art. 6 Abs. 1 Buchst. c DSGVO.</p>
 
-      <p>GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a></p>
+      <p>Wir löschen die Korrespondenz, sobald das Anliegen einschließlich absehbarer Rückfragen geklärt ist und wir die Unterlagen nicht mehr benötigen. Müssen wir die Einhaltung von Datenschutzpflichten belegen oder konkrete Rechtsansprüche verfolgen oder abwehren, bewahren wir die dafür erforderlichen Angaben bis zum Wegfall des Nachweiszwecks oder zur abschließenden Klärung auf (Art. 6 Abs. 1 Buchst. c bzw. f DSGVO).</p>
 
-      <h2>19. EMPFÄNGER UND DATENÜBERMITTLUNGEN IN DRITTLÄNDER</h2>
+      <p>Für steuerlich aufbewahrungspflichtige Unterlagen gilt Art. 6 Abs. 1 Buchst. c DSGVO in Verbindung mit § 147 Abgabenordnung. Für entsprechende Geschäftsbriefe beträgt die Frist regelmäßig sechs Jahre, für Buchungsbelege acht Jahre, jeweils ab dem Ende des Kalenderjahres, in dem wir den Brief erhalten oder abgesandt haben oder der Buchungsbeleg entstanden ist. Gesetzliche Verlängerungen bleiben möglich. Diese Fristen gelten nicht pauschal für Supportanfragen oder Feedback.</p>
 
-      <p>Abhängig von den tatsächlich genutzten Funktionen sind insbesondere folgende Empfänger oder Empfängerkategorien beteiligt: Cloudflare für die API, Cover und technische Sicherheitsdienste; MVB/VLB und gegebenenfalls Thalia für serverseitige Buchdaten; Google beziehungsweise Firebase für ausdrücklich aktivierte Analyse- oder Pushfunktionen sowie für Scanner, Play-Funktionen und geschäftliche E-Mails; GitHub für die Bereitstellung der Datenschutzerklärung; Amazon, Awin und Thalia bei bewusst geöffneten Kaufaktionen; außerdem selbst ausgewählte Backup-, Teilen- und sonstige externe Anbieter.</p>
+      <h2>13. Gerätezugriffe, Website und internationale Übermittlungen</h2>
 
-      <p>Die datenschutzrechtliche Rolle ist je nach Verarbeitung unterschiedlich. Manche Anbieter handeln im Rahmen einer Auftragsverarbeitung, andere – insbesondere externe Shops oder vom Nutzer gewählte Dienste – in eigener Verantwortung. RealityForge verkauft keine persönliche Manga-Bibliothek an diese Empfänger.</p>
+      <h3>Speichern und Auslesen auf Ihrem Gerät</h3>
 
-      <p>Bei globalen Anbietern kann eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums erfolgen, insbesondere in den USA. Für solche Übermittlungen kommen abhängig vom jeweiligen Empfänger und der konkreten Leistung ein Angemessenheitsbeschluss nach Art. 45 DSGVO (beispielsweise für zertifizierte Teilnehmer des EU-US Data Privacy Framework) oder geeignete Garantien nach Art. 46 DSGVO, insbesondere Standardvertragsklauseln und erforderlichenfalls ergänzende Schutzmaßnahmen, in Betracht. Ein allgemeiner Sitz in den USA beweist nicht, dass jede Verarbeitung auf demselben Transfermechanismus beruht. Informationen zu den für eine konkrete Verarbeitung geltenden Garantien beziehungsweise einer verfügbaren Kopie können unter der oben genannten E-Mail-Adresse angefordert werden.</p>
+      <p>Für das Speichern und Auslesen von Informationen auf Ihrem Gerät gilt in Deutschland zusätzlich § 25 des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes (TDDDG). Ist der Zugriff für eine ausdrücklich gewünschte Funktion unbedingt erforderlich, ist er nach § 25 Abs. 2 Nr. 2 TDDDG ohne gesonderte Einwilligung zulässig. Beispiele sind das Speichern eines Bibliothekseintrags, die Wiederherstellung einer ausgewählten Sicherung und das Merken Ihrer Datenschutzentscheidung.</p>
 
-      <p>Cloudflare-Vertragsinformationen: <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">https://www.cloudflare.com/cloudflare-customer-dpa/</a><br>Firebase-Datenverarbeitungsbedingungen: <a href="https://firebase.google.com/terms/data-processing-terms">https://firebase.google.com/terms/data-processing-terms</a><br>Google-Datenschutz: <a href="https://policies.google.com/privacy?hl=de">https://policies.google.com/privacy?hl=de</a><br>EU-Kommission – Angemessenheitsbeschlüsse: <a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en">https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en</a></p>
+      <p>Für einwilligungsbedürftige Zugriffe gilt § 25 Abs. 1 TDDDG. In Österreich ist § 165 Abs. 3 TKG 2021 maßgeblich. Ein berechtigtes Interesse nach der DSGVO ersetzt eine erforderliche Einwilligung in den Gerätezugriff nicht.</p>
 
-      <h2>20. TECHNISCHE SICHERHEIT</h2>
+      <h3>Abruf dieser Erklärung</h3>
 
-      <p>Die Kommunikation mit der RealityForge-API erfolgt grundsätzlich verschlüsselt über HTTPS. Der persönliche Bestand liegt überwiegend im privaten App-Speicher. Die App verwendet begrenzte Zugriffsberechtigungen; insbesondere fordert sie keine allgemeine Standortberechtigung, keine allgemeine Galerie-Leseberechtigung und keine eigene Kameraberechtigung an. Google- und Cloudflare-Dienste verfügen über eigene Sicherheitsmechanismen. Auch bei angemessenen technischen und organisatorischen Maßnahmen lässt sich absolute Sicherheit nicht garantieren.</p>
+      <p>GitHub Pages stellt diese Seite bereit. Beteiligt sind GitHub B.V. in den Niederlanden und GitHub, Inc. in den USA. Dabei werden die angeforderte Adresse und Verbindungsdaten verarbeitet. GitHub protokolliert die IP-Adresse für Sicherheitszwecke auch ohne GitHub-Konto. Wir verwenden auf dieser Seite keine eigene Besuchsanalyse.</p>
 
-      <p>Bitte beachten Sie insbesondere, dass von Ihnen manuell erstellte Backup- und CSV-Dateien außerhalb des privaten App-Speichers liegen und selbst geschützt werden müssen.</p>
+      <p>Wir stellen die Erklärung bereit, um unsere Informationspflichten zu erfüllen (Art. 6 Abs. 1 Buchst. c in Verbindung mit Art. 12 bis 14 DSGVO). Die sichere Auslieferung der Seite ist unser berechtigtes Interesse nach Art. 6 Abs. 1 Buchst. f DSGVO.</p>
 
-      <h2>21. SPEICHERDAUER UND LÖSCHUNG</h2>
+      <h3>Empfänger und Übermittlungen außerhalb des Europäischen Wirtschaftsraums</h3>
 
-      <p>Persönliche Bibliotheks-, Listen-, Budget-, Notiz-, Cover-, Achievement- und lokale Benachrichtigungsdaten bleiben grundsätzlich auf dem Gerät, bis sie in der App geändert oder gelöscht oder die App-Daten entfernt werden. Von Ihnen exportierte Dateien bleiben an ihrem Speicherort bestehen, bis Sie sie selbst löschen. Es erfolgt keine allgemeine RealityForge-Cloud-Aufbewahrung vollständiger persönlicher Sammlungen.</p>
+      <p>Die Empfänger sind bei der jeweiligen Funktion genannt. Cloudflare und Google handeln als Auftragsverarbeiter, soweit sie weisungsgebunden Hosting-, Infrastruktur-, Analyse- oder Zustelldienste für uns erbringen. Soweit sie eigene Zwecke verfolgen, etwa die Sicherheit ihrer eigenen Dienste oder die Verwaltung eines eigenen Nutzerkontos, gelten zusätzlich ihre Datenschutzinformationen. Für gemeinsame Verarbeitung im Affiliate-Netzwerk gilt Abschnitt 10.</p>
 
-      <p>Produktbezogene Katalog-, Reihen- und Coverdaten können unabhängig von Ihrer konkreten App-Nutzung in serverseitigen Datenbanken oder Caches bestehen bleiben. Bei technischen Verbindungsdaten richtet sich die Aufbewahrung nach der Erforderlichkeit für den Betrieb, nach Anbieterbedingungen und gegebenenfalls gesetzlichen Pflichten. Die eigene pseudonymisierte Cloudflare-Analytics-Engine-Sicherheitstelemetrie wird für drei Monate vorgehalten. Interne Vorfallmeldungen werden nur solange aufbewahrt, wie sie für die Behandlung des Vorfalls oder aufgrund gesetzlicher Pflichten erforderlich sind.</p>
+      <p>Bei internationalen Anbietern, insbesondere Cloudflare, Google, GitHub und Amazon, können Daten in den USA verarbeitet werden. Auch der Zugriff durch dortige Support- und Betriebsstellen kann eine Übermittlung darstellen. Ein Speicherort in der EU schließt dies nicht aus.</p>
 
-      <p>Für Google Analytics gelten die in Abschnitt 8 genannten dokumentierten Einstellungen und die ergänzenden technischen Aufbewahrungsregeln von Google. Eine spätere Einwilligungsabwahl verhindert neue eigene Ereignisse, führt aber nicht automatisch zur sofortigen Löschung bereits übermittelter Daten. Für FCM-Registrierungen und Firebase-Installationskennungen gelten die technischen Lösch- und Aufbewahrungsverfahren von Google; ein lokales Push-Ausschalten ist keine Garantie sofortiger vollständiger Löschung sämtlicher Google-Datensätze. Öffentliche Betreiber-Mitteilungen, deren lokale Lesestände und Abrufzustände werden auf dem Gerät verwaltet; administrative Veröffentlichungs- und Auditdaten des Betreibers sind hiervon getrennt.</p>
+      <p>Für Übermittlungen an zertifizierte US-Empfänger gilt der Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO), soweit die Zertifizierung die betreffende Verarbeitung abdeckt. Cloudflare, Google und GitHub erläutern ihre Teilnahme in ihren Datenschutz- und Vertragsinformationen.</p>
 
-      <p>E-Mail-Kommunikation wird nach Zweckfortfall gelöscht, soweit Aufbewahrungspflichten oder rechtliche Interessen nicht entgegenstehen.</p>
+      <p>Für Übermittlungen an Dienstleister ohne einschlägigen Angemessenheitsbeschluss sind geeignete Garantien nach Art. 46 DSGVO erforderlich. Dazu gehören die Standardvertragsklauseln der Europäischen Kommission und erforderlichenfalls ergänzende Schutzmaßnahmen. Informationen zu den im Einzelfall eingesetzten Garantien und eine Kopie können Sie unter <a href="mailto:realityforgeeu@gmail.com">realityforgeeu@gmail.com</a> anfordern.</p>
 
-      <h2>22. IHRE RECHTE UND WIDERRUFSMÖGLICHKEITEN</h2>
+      <p>Soweit Schweizer Datenschutzrecht anwendbar ist, können Personendaten insbesondere in Deutschland, Irland, den Niederlanden und den USA bearbeitet werden. Für die USA ist die Teilnahme des jeweiligen Empfängers am Swiss-US Data Privacy Framework im erfassten Umfang maßgeblich. Andernfalls kommen insbesondere an das Schweizer Datenschutzrecht angepasste Standardvertragsklauseln als Garantien in Betracht. Ihre Rechte nach dem Schweizer Datenschutzgesetz bleiben unberührt.</p>
 
-      <p>Unter den gesetzlichen Voraussetzungen haben Sie das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt davon unberührt.</p>
+      <h2>14. Freiwilligkeit, Widerruf und Ihre Rechte</h2>
 
-      <p>Den Widerruf der gemeinsamen Nutzungsanalyse-Einwilligung und der Push-Einwilligung können Sie direkt über die entsprechenden App-Einstellungen auslösen. Gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 Buchst. f DSGVO können Sie aus Gründen Ihrer besonderen Situation Widerspruch einlegen. Zur Geltendmachung Ihrer Rechte können Sie sich an <a href="mailto:realityforgeeu@gmail.com">realityforgeeu@gmail.com</a> wenden.</p>
+      <p>Sie müssen uns weder aufgrund eines Gesetzes noch aufgrund eines Vertrags Ihre persönliche Sammlung, Feedback oder eine E-Mail-Adresse bereitstellen. Für einzelne Funktionen sind bestimmte Angaben erforderlich. Ohne einen Suchbegriff oder eine Produktkennung können wir beispielsweise die entsprechende Online-Abfrage nicht ausführen. Ohne Kontaktadresse können wir Ihnen auf eine Meldung nicht per E-Mail antworten.</p>
 
-      <p>Da die persönliche Bibliothek überwiegend nur auf Ihrem Gerät vorhanden ist, kann RealityForge deren konkrete Einträge regelmäßig weder zentral einsehen noch aus der Ferne löschen. Sie können diese Informationen über die App beziehungsweise Android verwalten. Bei bestimmten pseudonymisierten Sicherheitsdaten kann eine konkrete Zuordnung ohne weitere Informationen technisch nicht möglich sein. Wir prüfen dennoch jede Datenschutzanfrage nach den gesetzlichen Voraussetzungen.</p>
+      <p>Sie können eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig. Nutzungsanalyse und Push lassen sich in der App getrennt ausschalten. Für Einwilligungen bei externen Diensten können Sie die dort vorgesehenen Datenschutz- und Einwilligungseinstellungen nutzen. Sie können sich wegen einer uns erteilten Einwilligung auch direkt an uns wenden.</p>
 
-      <h2>23. BEREITSTELLUNG DER DATEN UND FREIWILLIGKEIT</h2>
+      <p>Unter den gesetzlichen Voraussetzungen können Sie</p>
 
-      <p>Ein RealityForge-Konto, die freiwillige Nutzungsanalyse mit Firebase Analytics und externe Push-Benachrichtigungen sind für die grundlegende App-Nutzung nicht erforderlich. Ohne eine Netzwerkverbindung oder die für eine Produktabfrage benötigten Such- und Kennungsdaten können Online-Katalog, aktuelle Neuerscheinungen, Cover- oder Preisabfragen eingeschränkt sein. Bereits gespeicherte lokale Daten bleiben grundsätzlich verwendbar.</p>
+      <ul role="list">
+        <li>Auskunft über Ihre personenbezogenen Daten und eine Kopie verlangen (Art. 15 DSGVO),</li>
+        <li>unrichtige Angaben berichtigen und unvollständige Angaben ergänzen lassen (Art. 16 DSGVO),</li>
+        <li>die Löschung oder Einschränkung der Verarbeitung verlangen (Art. 17 und 18 DSGVO),</li>
+        <li>Daten, die Sie uns bereitgestellt haben und die wir automatisiert aufgrund einer Einwilligung oder eines Vertrags verarbeiten, in einem gängigen maschinenlesbaren Format erhalten oder, soweit technisch machbar, übertragen lassen (Art. 20 DSGVO).</li>
+      </ul>
 
-      <p>Wird eine optionale Analyse- oder Push-Einwilligung nicht erteilt, entsteht hierdurch kein Nachteil für die grundlegenden Sammlungs- und Katalogfunktionen. Eine technische Mindestversionsprüfung kann unabhängig davon erforderlich sein, um die sichere Kompatibilität der App zu gewährleisten. Externe Shop-, Teilen- und Backup-Dienste werden nur im Rahmen einer entsprechenden Nutzeraktion genutzt.</p>
+      <p>Bitte richten Sie Ihre Anfrage an <a href="mailto:realityforgeeu@gmail.com">realityforgeeu@gmail.com</a> oder an die Postanschrift in Abschnitt 1. Daten, die nur auf Ihrem Gerät liegen, können wir weder zentral einsehen noch aus der Ferne löschen. Bei pseudonymen Datensätzen können wir Angaben zur Zuordnung benötigen. Bei begründeten Zweifeln an Ihrer Identität fragen wir nur die zur Prüfung erforderlichen Informationen ab.</p>
 
-      <h2>24. BESCHWERDERECHT UND AUTOMATISIERTE ENTSCHEIDUNGEN</h2>
+      <p>Wir informieren Sie grundsätzlich innerhalb eines Monats nach Eingang über die Bearbeitung. Ist wegen der Komplexität oder Anzahl der Anträge eine Verlängerung um bis zu zwei weitere Monate nötig, teilen wir Ihnen dies innerhalb des ersten Monats mit und nennen die Gründe.</p>
 
-      <p>Sie können sich gemäß Art. 77 DSGVO bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem Aufenthaltsort, Arbeitsplatz oder am Ort eines vermuteten Verstoßes. Für den Sitz des Verantwortlichen ist insbesondere die Berliner Beauftragte für Datenschutz und Informationsfreiheit zuständig:<br><a href="https://www.datenschutz-berlin.de/">https://www.datenschutz-berlin.de/</a></p>
+      <p>Wir treffen keine ausschließlich automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung im Sinne von Art. 22 DSGVO. Das gilt auch für die persönlichen Manga-Vorschläge.</p>
 
-      <p>Manga Tracker trifft keine ausschließlich automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung im Sinne von Art. 22 DSGVO. Lokale Manga-Vorschläge und die Ermittlung fehlender Bände dienen freiwilligen Informationsfunktionen. Die technische Prüfung einer unterstützten App-Version und Sicherheits- beziehungsweise Missbrauchsschutzmaßnahmen sind hiervon zu unterscheiden. Es werden keine persönlichen Interessenprofile für automatisierte Kredit-, Preis- oder ähnliche Entscheidungen erzeugt.</p>
+      <section class="objection" aria-labelledby="widerspruchsrecht">
+        <h2 id="widerspruchsrecht">15. Ihr Widerspruchsrecht nach Art. 21 DSGVO</h2>
 
-      <h2>25. ÄNDERUNGEN DIESER DATENSCHUTZERKLÄRUNG</h2>
+        <p>Sie können einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 Buchst. f DSGVO jederzeit aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Das gilt auch für ein darauf gestütztes Profiling.</p>
 
-      <p>Wir passen diese Erklärung an, wenn sich die App-Funktionen, eingesetzte Dienstleister oder rechtliche Anforderungen wesentlich ändern. Wesentliche neue einwilligungsbedürftige Zwecke werden nicht allein durch eine Textänderung freigegeben; soweit rechtlich notwendig wird zuvor eine gesonderte Zustimmung eingeholt.</p>
+        <p>Nach Ihrem Widerspruch beenden wir diese Verarbeitung, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder wir benötigen die Daten zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
 
-      <p>Aktuelle Fassung:<br><a href="https://realityforge.eu/privacy-policy/manga-tracker/">https://realityforge.eu/privacy-policy/manga-tracker/</a></p>
+        <p>Soweit Ihre personenbezogenen Daten für Direktwerbung verarbeitet werden, können Sie dem jederzeit ohne Angabe von Gründen widersprechen. Das umfasst auch damit zusammenhängendes Profiling. Wir verarbeiten die Daten dann nicht mehr für diese Zwecke.</p>
 
-      <p>Ende der Datenschutzerklärung.</p>
+        <p>Für Ihren Widerspruch genügt eine formlose Mitteilung, zum Beispiel an <a href="mailto:realityforgeeu@gmail.com">realityforgeeu@gmail.com</a>.</p>
+      </section>
+
+      <h2>16. Beschwerde bei einer Aufsichtsbehörde</h2>
+
+      <p>Sie können sich nach Art. 77 DSGVO bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem gewöhnlichen Aufenthaltsort, Ihrem Arbeitsplatz oder am Ort des vermuteten Verstoßes. Sie müssen sich nicht vorher an uns wenden. Für unseren Sitz in Berlin ist folgende Behörde zuständig.</p>
+
+      <p>Berliner Beauftragte für Datenschutz und Informationsfreiheit<br>Alt-Moabit 59-61<br>10555 Berlin<br><a href="mailto:mailbox@datenschutz-berlin.de">mailbox@datenschutz-berlin.de</a><br><a href="https://www.datenschutz-berlin.de/ueber-uns/kontakt/">https://www.datenschutz-berlin.de/ueber-uns/kontakt/</a></p>
+
+      <p>In Österreich erreichen Sie die Datenschutzbehörde unter<br><a href="https://dsb.gv.at/ueber-die-datenschutzbehoerde/kontakt">https://dsb.gv.at/ueber-die-datenschutzbehoerde/kontakt</a></p>
+
+      <p>In der Schweiz können Sie sich an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten wenden.<br><a href="https://www.edoeb.admin.ch/">https://www.edoeb.admin.ch/</a></p>
+
+      <h2>17. Weitere Informationen und Aktualisierungen</h2>
+
+      <h3>Cloudflare</h3>
+
+      <p><a href="https://www.cloudflare.com/de-de/privacypolicy/">https://www.cloudflare.com/de-de/privacypolicy/</a><br><a href="https://www.cloudflare.com/cloudflare-customer-dpa/">https://www.cloudflare.com/cloudflare-customer-dpa/</a></p>
+
+      <h3>Google, Firebase und Google Play</h3>
+
+      <p><a href="https://policies.google.com/privacy?hl=de">https://policies.google.com/privacy?hl=de</a><br><a href="https://policies.google.com/privacy/frameworks?hl=de">https://policies.google.com/privacy/frameworks?hl=de</a><br><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a><br><a href="https://support.google.com/analytics/answer/7667196?hl=de">https://support.google.com/analytics/answer/7667196?hl=de</a></p>
+
+      <h3>MVB und Buchdaten</h3>
+
+      <p><a href="https://mvb-online.de/datenschutz/">https://mvb-online.de/datenschutz/</a></p>
+
+      <h3>Amazon</h3>
+
+      <p><a href="https://www.amazon.de/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">https://www.amazon.de/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ</a></p>
+
+      <h3>Awin und Thalia</h3>
+
+      <p><a href="https://www.awin.com/de/datenschutzerklarung">https://www.awin.com/de/datenschutzerklarung</a><br><a href="https://www.thalia.de/hilfe/rechtliches/datenschutz">https://www.thalia.de/hilfe/rechtliches/datenschutz</a></p>
+
+      <h3>GitHub</h3>
+
+      <p><a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a></p>
+
+      <h3>Zertifizierte Unternehmen im Data Privacy Framework</h3>
+
+      <p><a href="https://www.dataprivacyframework.gov/list">https://www.dataprivacyframework.gov/list</a></p>
+
+      <h3>Standardvertragsklauseln der Europäischen Kommission</h3>
+
+      <p><a href="https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj?locale=de">https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj?locale=de</a></p>
+
+      <p>Wir aktualisieren diese Erklärung, wenn sich die beschriebenen Verarbeitungen ändern. Über neue Verarbeitungszwecke informieren wir Sie vorab. Soweit eine neue Einwilligung erforderlich ist, holen wir sie gesondert ein.</p>
+
+      <p>Die aktuelle Fassung finden Sie unter<br><a href="https://realityforge.eu/privacy-policy/manga-tracker/">https://realityforge.eu/privacy-policy/manga-tracker/</a></p>
     </article>
   </main>
 </body>

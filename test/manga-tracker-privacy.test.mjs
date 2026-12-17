@@ -11,7 +11,9 @@ const decode = (text) => text.replace(/&(amp|lt|gt|quot|#39);/g, (_, entity) =>
   ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[entity]);
 const text = (markup) => decode(markup.replace(/<\/?a\b[^>]*>/g, '').replace(/<[^>]*>/g, ' '))
   .replace(/\s+/g, ' ').trim();
-const section = (number) => article.match(new RegExp(`<h2>${number}\\.[\\s\\S]*?(?=<h2>|$)`))?.[0];
+const sections = article.split(/(?=<h2\b[^>]*>\d+\. )/);
+const section = (number) => text(sections[number]);
+const sha256 = (input) => createHash('sha256').update(input).digest('hex');
 
 test('preserves the public identity, metadata and existing page shell', () => {
   assert.match(html, /<html lang="de" data-theme="dark">/);
@@ -25,30 +27,34 @@ test('preserves the public identity, metadata and existing page shell', () => {
   assert.match(html, /<body class="legal-page privacy-page">/);
   assert.match(html, /<main id="legal-content" class="legal-shell">/);
   assert.match(html, /<a class="skip-link" href="#legal-content">Zum Inhalt springen<\/a>/);
+  assert.match(html, /class="brand" role="img" aria-label="RealityForge"/);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
-  assert.match(html, /<h1>DATENSCHUTZERKLÄRUNG FÜR DIE ANDROID-APP „MANGA TRACKER“<\/h1>/);
+  assert.match(html, /<h1>Datenschutzerklärung für die Android-App „Manga Tracker“<\/h1>/);
 });
 
-test('contains every section, in order, and both complete source lists', () => {
-  const headings = [...article.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => decode(match[1]));
-  assert.equal(headings.length, 25);
-  assert.deepEqual(headings.map((heading) => Number(heading.split('.')[0])),
-    Array.from({ length: 25 }, (_, index) => index + 1));
-  assert.deepEqual([...article.matchAll(/<h3>(\d+\.\d+) /g)].map((match) => match[1]),
-    ['8.1', '8.2', '8.3', '8.4', '9.1', '9.2', '9.3', '9.4']);
-  assert.equal([...article.matchAll(/<ul>/g)].length, 2);
-  assert.equal([...article.matchAll(/<li>/g)].length, 13);
-  assert.match(article, /Fassung für Version 1\.0\.4 \(versionCode 6\)/);
-  assert.match(article, /Stand: 27\. Oktober 2026/);
-  assert.match(article, /Ende der Datenschutzerklärung\./);
+test('contains the overview, all 17 sections in order, subheadings and six complete lists', () => {
+  const headings = [...article.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map((match) => decode(match[1]));
+  assert.equal(headings.shift(), 'Das Wichtigste auf einen Blick');
+  assert.deepEqual(headings.map((heading) => heading.match(/^(\d+)\. /)?.[1]),
+    Array.from({ length: 17 }, (_, index) => String(index + 1)));
+  assert.deepEqual(sections.map((part) => part.match(/<h3>/g)?.length ?? 0),
+    [0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 3, 0, 0, 3, 0, 0, 0, 8]);
+  const lists = [...article.matchAll(/<ul role="list">([\s\S]*?)<\/ul>/g)];
+  assert.deepEqual(lists.map(([, list]) => list.match(/<li>/g).length), [5, 4, 3, 4, 3, 4]);
+  assert.match(article, /<p class="legal-updated">Stand vom 17\. Dezember 2026<\/p>/);
+  assert.ok(text(main).endsWith('Die aktuelle Fassung finden Sie unter https://realityforge.eu/privacy-policy/manga-tracker/'));
 });
 
-test('retains the complete verbatim 1.0.4 source, including title, preface and ending', () => {
-  // Golden text: complete Manga_Tracker_Datenschutzerklaerung_1.0.4_2026-10-27.txt.
-  // Only whitespace and semantic list markers are normalized; no wording amendments.
-  // Original TXT SHA-256: ae2251c555da9f2a7faa9e5f0dc546c2830c4d9899bef87b88956b2c976c5827.
-  const digest = createHash('sha256').update(text(main)).digest('hex');
-  assert.equal(digest, 'ff9d46bc0ffa32cbff45d59d4f3ac6ef23552242ba4125d2613a9c41fdf90b27');
+test('matches the complete approved Manga_Tracker_Datenschutzerklaerung_2026-12-17.txt', () => {
+  // The golden digest is computed from the TXT, not from the rendered page.
+  const visible = text(main);
+  assert.equal(sha256(visible), 'd40b019bc2f06bb274037bde7698047d56886608bacae1b062e932e7e75e416c');
+  if (process.env.MANGA_PRIVACY_TXT) {
+    const source = readFileSync(process.env.MANGA_PRIVACY_TXT);
+    assert.equal(sha256(source), '6ff18f6aa287e819df1ecbc6f38d16fb8d1d8306d1265428f0cdc281e7f8dded');
+    const original = new TextDecoder('utf-8', { fatal: true }).decode(source);
+    assert.equal(visible, original.replace(/^- /gm, '').replace(/\s+/g, ' ').trim());
+  }
 });
 
 test('has balanced semantic HTML, valid list nesting, unique IDs and no heading-level skips', () => {
@@ -61,9 +67,11 @@ test('has balanced semantic HTML, valid list nesting, unique IDs and no heading-
     if (tag.startsWith('</')) assert.equal(stack.pop(), name, `Unbalanced ${tag}`);
     else {
       if (name === 'li') assert.equal(stack.at(-1), 'ul');
-      if (name === 'h2') assert.equal(stack.at(-1), 'article');
+      if (stack.at(-1) === 'ul') assert.equal(name, 'li');
+      if (name === 'h2') assert.ok(['article', 'section'].includes(stack.at(-1)));
       if (name === 'h3') assert.equal(stack.at(-1), 'article');
-      if (name === 'p') assert.notEqual(stack.at(-1), 'p');
+      if (name === 'p') assert.ok(['article', 'section'].includes(stack.at(-1)));
+      if (name === 'a') assert.ok(!stack.includes('a'));
       stack.push(name);
     }
   }
@@ -74,73 +82,95 @@ test('has balanced semantic HTML, valid list nesting, unique IDs and no heading-
   for (let index = 1; index < levels.length; index++) assert.ok(levels[index] <= levels[index - 1] + 1);
   assert.doesNotMatch(article, /<h[4-6]\b/);
   assert.doesNotMatch(html, /&(?!amp;|lt;|gt;|quot;|#39;)/);
+  assert.doesNotMatch(main, /\bhidden\b|aria-hidden|<template\b|<!--/i);
 });
 
 test('marks every source URL and email as a valid, readable link', () => {
   const links = [...article.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
-  assert.equal(links.length, 33);
+  assert.equal(links.length, 29);
+  assert.equal(links.filter(([, href]) => href.startsWith('mailto:')).length, 6);
+  assert.equal(links.length, article.match(/<a\b/g).length);
   for (const [, encodedHref, encodedLabel] of links) {
     const href = decode(encodedHref);
     const label = decode(encodedLabel);
     if (href.startsWith('mailto:')) assert.equal(href, `mailto:${label}`);
     else {
       assert.equal(new URL(href).protocol, 'https:');
-      assert.equal(href, label);
+      const bareHost = ['m.media-amazon.com', 'images-na.ssl-images-amazon.com'].includes(label);
+      assert.equal(href, bareHost ? `https://${label}/` : label);
     }
   }
   const unlinked = article.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, '');
-  assert.doesNotMatch(unlinked, /https:\/\/|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+  assert.doesNotMatch(unlinked, /https?:\/\/|@|media-amazon\.com|images-amazon\.com/);
   assert.match(article, /href="mailto:realityforgeeu@gmail\.com"/);
+  assert.match(article, /href="mailto:mailbox@datenschutz-berlin\.de"/);
 });
 
-test('retains the source joint analytics choice, withdrawal, minimisation and documented retention', () => {
-  const analytics = text(section(8));
-  for (const expected of ['standardmäßig ausgeschaltet', 'eine einzige freiwillige Einwilligung',
-    '„Erlauben“ aktiviert nach erfolgreicher Speicherung', '„Nicht erlauben“ hält beide ausgeschaltet',
-    'nicht automatisch als neue Zustimmung übernommen', 'einmal erneut ab',
-    'keine separate Zustimmung oder einen getrennten Schalter',
-    'journey_consent=extended', 'eine Ausschaltung beendet beide', 'widerrufen',
-    'keine konkreten ISBNs', 'eingegebenen Suchtexte', 'zwei Monate', '14 Monate',
-    'bei weiterer Aktivität zurücksetzen']) {
+test('retains analytics choice, withdrawal, minimisation and documented retention', () => {
+  const analytics = section(7);
+  for (const expected of ['zunächst ausgeschaltet', '„Erlauben“ oder „Nicht erlauben“',
+    'bis zu Ihrer erneuten Zustimmung aus', 'gemeinsam für Funktionsstatistiken',
+    'unabhängig von Push und Feedback', 'keine ISBNs, Titel, konkreten Suchtexte',
+    'keine eigene persönliche Nutzer-ID', 'widerrufen Sie Ihre Einwilligung',
+    'Zurücksetzen lokaler Analysedaten', 'später nicht nachträglich',
+    'zwei Monate für Ereignisdaten und 14 Monate für Nutzerdaten',
+    'Bei erneuter Aktivität kann die 14-monatige Frist neu beginnen']) {
     assert.ok(analytics.includes(expected), expected);
   }
 });
 
-test('retains the source 1.0.4 push activation, existing-choice handling and operator notices', () => {
-  const push = text(section(9));
-  for (const expected of ['in Version 1.0.4 beginnt Push bei neuen Installationen deaktiviert',
-    'unabhängig von der Android-Version', 'dokumentierte bewusste Nutzerentscheidung',
-    'Bereits ausdrücklich ausgeschaltete Push-Funktionen bleiben aus',
-    'Erst nach einer bewussten Aktivierung in der App', 'Ab Android 13',
-    'App-Mitteilungen', 'Meine Reihen', 'Erscheinungstermine', 'Einkaufsliste', 'Neuheiten & Rückkehr',
-    'Eine Kategorieauswahl allein aktiviert einen ausgeschalteten Push-Hauptschalter nicht',
-    'keine eigene personenbezogene Datenbank der FCM-Registrierungstoken',
-    'nicht automatisch die sofortige Löschung der FID',
-    'Normal, Wichtig und Update erforderlich', 'keine Werbefunktion']) {
+test('retains push activation, Android permissions, token handling and feedback disclosures', () => {
+  assert.match(section(0), /Nutzungsanalyse und Push-Benachrichtigungen sind anfangs ausgeschaltet/);
+  const push = section(8);
+  for (const expected of ['auch bei ausgeschaltetem Push', 'aktivieren Sie Push in der App',
+    'erforderliche Android-Freigabe', 'eigene Reihen oder Einkaufsliste',
+    'Push-Einwilligung zu widerrufen', 'Firebase Cloud Messaging (FCM)',
+    'keine eigene Liste persönlicher Push-Token', 'Löschung des Zustellungstokens',
+    'nicht zwangsläufig gelöscht', '270 Tage Inaktivität', 'innerhalb von 180 Tagen']) {
     assert.ok(push.includes(expected), expected);
   }
+  assert.match(section(9), /freigeschalteten Testbetrieb.*90 Tage nach Eingang.*30 Tage nach dem Statuswechsel/);
 });
 
 test('retains the source review/update, share-domain and external affiliate descriptions', () => {
-  assert.match(text(section(12)), /Version 1\.0\.4.*Google-Play-App.*Browser/);
-  assert.match(text(section(12)), /Prüfung der Update-Verfügbarkeit/);
-  assert.match(text(section(14)), /https:\/\/mangatracker\.de\/manga\/\[ISBN\].*https:\/\/manga\.realityforge\.eu\/manga\/\[ISBN\]/);
-  assert.match(text(section(15)), /Amazon.*Thalia\/Awin/);
-  assert.match(text(section(15)), /kein Awin-Webtracking-SDK/);
+  assert.match(section(5), /direkt von Amazon.*auch wenn Sie keinen Kauf-Link öffnen/);
+  assert.match(section(10), /Amazon-Partner.*Thalia über Awin.*gemeinsam verantwortlich/);
+  assert.match(section(11), /https:\/\/mangatracker\.de\/ und https:\/\/manga\.realityforge\.eu\//);
+  assert.match(section(11), /Bewertungsfunktion öffnen Sie Google Play.*Verfügbarkeit einer neuen Version/);
 });
 
 test('retains the backup, pseudonymous telemetry, provider and data-subject disclosures', () => {
-  assert.match(text(section(4)), /ZIP-basiert.*nicht durch ein eigenes Passwort verschlüsselt/);
-  assert.match(text(section(6)), /HMAC-SHA-256.*128 Bit.*pseudonymer HMAC-Wert/);
-  assert.match(text(section(6)), /drei Monate/);
-  assert.match(text(section(19)), /Art\. 46 DSGVO/);
-  assert.match(text(section(22)), /Art\. 15 DSGVO.*Art\. 16 DSGVO.*Art\. 17 DSGVO.*Art\. 18 DSGVO.*Art\. 20 DSGVO.*Art\. 21 DSGVO/);
-  assert.match(text(section(24)), /Art\. 22 DSGVO/);
+  assert.match(section(3), /ZIP-basierte Archiv.*verschlüsselt die von Ihnen exportierten Dateien nicht/);
+  assert.match(section(6), /Pseudonym \(HMAC\).*Workers Analytics Engine.*drei Monate/);
+  assert.match(section(13), /Art\. 45 DSGVO.*Art\. 46 DSGVO/);
+  assert.match(section(14), /Art\. 15 DSGVO.*Art\. 16 DSGVO.*Art\. 17 und 18 DSGVO.*Art\. 20 DSGVO.*Art\. 22 DSGVO/);
+  assert.match(section(16), /Art\. 77 DSGVO.*Berliner Beauftragte.*Österreich.*Schweiz/);
 });
 
-test('contains no editing notes, replacement characters, placeholders or external embeds', () => {
-  assert.doesNotMatch(html, /\uFFFD|\[\[|\]\]|TODO|FIXME|Codex|Entwurf|FIREBASE_ANALYTICS_AUFBEWAHRUNG/);
-  assert.doesNotMatch(html, /<(?:script|iframe|style)\b|\son[a-z]+\s*=/i);
-  assert.match(html, /ÜBERTRAGUNG/);
-  assert.match(html, /„MANGA TRACKER“/);
+test('visually separates the complete right to object as a named region', () => {
+  const region = article.match(/<section class="objection" aria-labelledby="widerspruchsrecht">([\s\S]*?)<\/section>/)?.[1];
+  assert.match(region, /<h2 id="widerspruchsrecht">15\. Ihr Widerspruchsrecht nach Art\. 21 DSGVO<\/h2>/);
+  assert.equal(text(region), section(15));
+  assert.equal(region.match(/<p>/g).length, 4);
+  assert.match(html, /\.objection\s*\{[^}]*border-inline-start:[^}]*var\(--accent\)[^}]*background: var\(--accent-wash\)/);
+});
+
+test('keeps the responsive viewport and lets long headings and links wrap', () => {
+  const css = readFileSync(new URL('../assets/styles.css', import.meta.url), 'utf8');
+  assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
+  assert.match(html, /\.privacy-page \.legal-intro h1, \.legal-document\s*\{[^}]*overflow-wrap: anywhere/);
+  assert.match(css, /\.legal-shell\s*\{[^}]*width: min\(calc\(100%/);
+  assert.match(css, /\.legal-document a\s*\{[^}]*overflow-wrap: anywhere/);
+});
+
+test('contains no superseded version, editing notes, placeholders or external embeds', () => {
+  assert.doesNotMatch(html, /versionCode|1\.0\.4|27\. Oktober 2026|journey_consent|Ende der Datenschutzerklärung/);
+  assert.doesNotMatch(html, /\uFFFD|\[\[|\]\]|TODO|FIXME|Codex|FIREBASE_ANALYTICS_AUFBEWAHRUNG|<!--/);
+  // Section 9 describes a saved feedback draft.
+  assert.doesNotMatch(html.replace('Ein Entwurf wird auf Ihrem Gerät gespeichert', ''), /\bEntwurf\b/);
+  assert.doesNotMatch(html, /<(?:script|iframe|img|object|embed|form)\b|\son[a-z]+\s*=|@import|url\(|\sstyle=/i);
+  assert.equal(html.match(/<style\b/g).length, 1);
+  assert.equal(html.match(/<link\b/g).length, 3);
+  assert.match(html, /Empfänger und Übermittlungen außerhalb/);
+  assert.match(html, /„Manga Tracker“/);
 });
