@@ -38,10 +38,10 @@ test('contains the overview, all 17 sections in order, subheadings and six compl
   assert.deepEqual(headings.map((heading) => heading.match(/^(\d+)\. /)?.[1]),
     Array.from({ length: 17 }, (_, index) => String(index + 1)));
   assert.deepEqual(sections.map((part) => part.match(/<h3>/g)?.length ?? 0),
-    [0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 3, 0, 0, 3, 0, 0, 0, 8]);
+    [0, 0, 0, 0, 0, 3, 0, 3, 0, 4, 3, 0, 0, 3, 0, 0, 0, 8]);
   const lists = [...article.matchAll(/<ul role="list">([\s\S]*?)<\/ul>/g)];
   assert.deepEqual(lists.map(([, list]) => list.match(/<li>/g).length), [5, 4, 3, 4, 3, 4]);
-  assert.match(article, /<p class="legal-updated">Stand vom 17\. Dezember 2026<\/p>/);
+  assert.match(article, /<p class="legal-updated">Stand vom 18\. Dezember 2026<\/p>/);
   assert.ok(text(main).endsWith('Die aktuelle Fassung finden Sie unter https://realityforge.eu/privacy-policy/manga-tracker/'));
 });
 
@@ -62,11 +62,20 @@ const feedbackChanges = [
   ],
 ];
 
-test('matches the complete approved privacy text with only the three section 9 changes', () => {
-  const visible = text(main);
+test('preserves the approved text outside the new notice and its date', () => {
+  const current = text(main);
+  const notice = section(9).match(/Unser Team entscheidet über jede Meldung\..+?Abschnitten 14 bis 16\./)?.[0];
+  assert.ok(notice);
+  assert.equal(sha256(notice), '15abc360a69d448714c42365c9606b357fbdeaf1488f835901f2e2a9f0c9427c');
+  assert.match(notice,/Cloudflare Workers AI.*Nur die Kategorie.*keine KI-Prüfung.*Art\. 6 Abs\. 1 Buchst\. f DSGVO.*Widerspruchsrechts/);
+  assert.equal(current.split(notice).length, 2);
+  assert.ok(section(9).includes(notice));
+  assert.doesNotMatch(current, /weder im regulären Betrieb noch im Testbetrieb KI/);
+  const visible = current.replace(notice, feedbackChanges[2][1])
+    .replace('Stand vom 18. Dezember 2026','Stand vom 17. Dezember 2026');
   let previous = visible;
   for (const [before, after] of feedbackChanges) {
-    assert.equal(section(9).split(after).length, 2);
+    assert.equal(section(9).replace(notice, feedbackChanges[2][1]).split(after).length, 2);
     assert.equal(visible.split(after).length, 2);
     assert.ok(!visible.includes(before));
     previous = previous.replace(after, before);
