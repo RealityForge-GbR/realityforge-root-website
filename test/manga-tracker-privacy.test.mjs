@@ -38,11 +38,50 @@ test('contains the overview, all 17 sections in order, subheadings and six compl
   assert.deepEqual(headings.map((heading) => heading.match(/^(\d+)\. /)?.[1]),
     Array.from({ length: 17 }, (_, index) => String(index + 1)));
   assert.deepEqual(sections.map((part) => part.match(/<h3>/g)?.length ?? 0),
-    [0, 0, 0, 0, 0, 3, 0, 3, 0, 4, 3, 0, 0, 3, 0, 0, 0, 8]);
+    [0, 0, 0, 0, 0, 3, 0, 4, 0, 4, 3, 0, 0, 3, 0, 0, 0, 8]);
   const lists = [...article.matchAll(/<ul role="list">([\s\S]*?)<\/ul>/g)];
   assert.deepEqual(lists.map(([, list]) => list.match(/<li>/g).length), [5, 4, 3, 4, 3, 4]);
-  assert.match(article, /<p class="legal-updated">Stand vom 18\. Dezember 2026<\/p>/);
+  assert.match(article, /<p class="legal-updated">Stand vom 28\. Dezember 2026<\/p>/);
   assert.ok(text(main).endsWith('Die aktuelle Fassung finden Sie unter https://realityforge.eu/privacy-policy/manga-tracker/'));
+});
+
+// These proposed edits are separate from the earlier signed-off feedback notice.
+const diagnosisEdits = [
+  ["Stand vom 18. Dezember 2026","Stand vom 28. Dezember 2026"],
+  ["Nutzungsanalyse und Push-Benachrichtigungen sind anfangs ausgeschaltet. Sie können beides in der App unabhängig voneinander aktivieren und wieder ausschalten.","Nutzungsanalyse und Push-Benachrichtigungen sind anfangs ausgeschaltet. Das gilt auch für die freiwillige Fehlerdiagnose, sofern Ihre App-Version sie anbietet. Sie können jede dieser Funktionen in der App unabhängig von den anderen ein- und ausschalten."],
+  ["Feedback-Entwürfe, Analyse-Einwilligungen und Push-Registrierungstoken","Feedback-Entwürfe, Ihre Entscheidungen über die Nutzungsanalyse und Fehlerdiagnose sowie Push-Registrierungstoken"],
+  ["7. Freiwillige Nutzungsanalyse mit Google Analytics for Firebase","7. Freiwillige Nutzungsanalyse und Fehlerdiagnose"],
+  ["Er ist unabhängig von Push und Feedback.","Er ist unabhängig von Push und Feedback sowie von Ihrer Entscheidung zur Fehlerdiagnose."],
+  ["Diese Android-Einstellung ist unabhängig von der Nutzungsanalyse in Manga Tracker. Die App verwendet kein Firebase Crashlytics.","Diese Android-Einstellung ist unabhängig von der Nutzungsanalyse und der freiwilligen Fehlerdiagnose in Manga Tracker. Sie steuert auch den Versand an Firebase Crashlytics nicht."],
+  ["Infrastruktur-, Analyse- oder Zustelldienste","Infrastruktur-, Analyse-, Diagnose- oder Zustelldienste"],
+  ["Nutzungsanalyse und Push lassen sich in der App getrennt ausschalten.","Nutzungsanalyse, Fehlerdiagnose und Push lassen sich in der App getrennt ausschalten."],
+  ["Ihre Wahl","Ihre Wahl bei Google Analytics for Firebase"],
+];
+
+function withoutDiagnostics(value) {
+  const block = section(7).match(/Freiwillige Fehlerdiagnose mit Firebase Crashlytics .+?§ 25 Abs\. 1 TDDDG\./)?.[0];
+  assert.ok(block);
+  assert.equal(sha256(block), '0f11f94d08d40ffdec93dd62c1c540b657a18aaccb66f774fca1c6ff3d5e2e38');
+  assert.equal(value.split(block).length, 2);
+  let previous = value.replace(block + ' ', '');
+  for (const [before, after] of [...diagnosisEdits].reverse()) {
+    assert.equal(previous.split(after).length, 2);
+    previous = previous.replace(after, before);
+  }
+  return previous;
+}
+
+test('describes a separate voluntary diagnosis decision without changing the existing choices', () => {
+  for (const expected of ['zunächst ausgeschaltet', 'unabhängig von Nutzungsanalyse und Push',
+    'Installations-, Sitzungs- und Ereigniskennungen', 'nicht anonym', 'keine Berichte nach',
+    'jederzeit widerrufen', 'übergebene Daten können noch zugestellt werden', '90 Tage',
+    'Art. 6 Abs. 1 Buchst. a DSGVO', '§ 25 Abs. 1 TDDDG']) {
+    assert.ok(section(7).includes(expected), expected);
+  }
+  assert.match(section(3), /Entscheidungen über die Nutzungsanalyse und Fehlerdiagnose/);
+  assert.match(section(11), /Android-Einstellung ist unabhängig.*Fehlerdiagnose/);
+  assert.match(section(14), /Nutzungsanalyse, Fehlerdiagnose und Push.*getrennt ausschalten/);
+  assert.doesNotMatch(html, /kein Firebase Crashlytics/);
 });
 
 // Keep the signed-off 17 December text as the independent baseline.
@@ -63,7 +102,8 @@ const feedbackChanges = [
 ];
 
 test('preserves the approved text outside the new notice and its date', () => {
-  const current = text(main);
+  // Keep the 18 December version and the two earlier digests independently verifiable.
+  const current = withoutDiagnostics(text(main));
   const notice = section(9).match(/Unser Team entscheidet über jede Meldung\..+?Abschnitten 14 bis 16\./)?.[0];
   assert.ok(notice);
   assert.equal(sha256(notice), '15abc360a69d448714c42365c9606b357fbdeaf1488f835901f2e2a9f0c9427c');
